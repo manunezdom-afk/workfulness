@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ai-panel.css">
 <style>
 :root{
   --forest-900:#2a3530; --forest-800:#3a4942; --forest-700:#485851;
@@ -436,7 +437,7 @@ body.menu-open{overflow:hidden}
       <a href="#equipo">Equipo</a>
       <a href="#alianza">Alianza</a>
       <a href="#contacto">Contacto</a>
-      <a href="https://conversa.workfulness.cl">Habla con tu IA</a>
+      <a href="https://conversa.workfulness.cl" data-ai-open aria-haspopup="dialog" aria-controls="wfAiDialog">Habla con tu IA</a>
     </nav>
     <a href="#contacto" class="cta-header">Agendar conversación</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
@@ -451,7 +452,7 @@ body.menu-open{overflow:hidden}
   <a href="#equipo">Equipo</a>
   <a href="#alianza">Alianza</a>
   <a href="#contacto">Contacto</a>
-  <a href="https://conversa.workfulness.cl">Habla con tu IA</a>
+  <a href="https://conversa.workfulness.cl" data-ai-open aria-haspopup="dialog" aria-controls="wfAiDialog">Habla con tu IA</a>
   <a href="#contacto" class="mobile-cta">Agendar conversación</a>
 </nav>
 
@@ -466,7 +467,7 @@ body.menu-open{overflow:hidden}
       <div class="hero-actions">
         <a href="#programas" class="btn btn-primary">Conocer programas</a>
         <a href="#contacto" class="btn btn-secondary">Agendar conversación</a>
-        <a href="https://conversa.workfulness.cl" class="btn btn-secondary">Habla con tu IA</a>
+        <a href="https://conversa.workfulness.cl" class="btn btn-secondary" data-ai-open aria-haspopup="dialog" aria-controls="wfAiDialog">Habla con tu IA</a>
       </div>
     </div>
     <div class="hero-meta reveal" style="transition-delay:.15s">
@@ -843,6 +844,33 @@ body.menu-open{overflow:hidden}
 <a class="wa-float" id="waFloat" href="https://wa.me/56993460760?text=Hola%20Workfulness%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20acompa%C3%B1amiento" target="_blank" rel="noopener" aria-label="Conversar por WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.4zM12 22a10 10 0 0 1-5.2-1.4L2 22l1.4-4.7A10 10 0 0 1 12 2a10 10 0 0 1 0 20zm0-18.3a8.3 8.3 0 0 0-7 12.7l-.8 2.8 2.9-.8a8.3 8.3 0 1 0 4.9-14.7z"/></svg>
 </a>
+
+<!-- The conversation loads only when opened and stays mounted between visits. -->
+<dialog class="wf-ai-dialog" id="wfAiDialog" aria-labelledby="wfAiTitle">
+  <header class="wf-ai-toolbar">
+    <div class="wf-ai-identity">
+      <img src="assets/workfulness-logo-full.png" alt="" width="128" height="28">
+      <h2 id="wfAiTitle">Habla con tu IA</h2>
+    </div>
+    <button class="wf-ai-close" id="wfAiClose" type="button" aria-label="Cerrar conversación y volver a Workfulness" autofocus>
+      <span class="wf-ai-back-label">Volver a Workfulness</span>
+      <span class="wf-ai-close-label">Cerrar</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="wf-ai-content" id="wfAiContent" aria-busy="true">
+    <div class="wf-ai-status" id="wfAiStatus" role="status" aria-live="polite">
+      <span class="wf-ai-loader" aria-hidden="true"></span>
+      <h3 id="wfAiStatusTitle">Preparando tu espacio de conversación</h3>
+      <p id="wfAiStatusText">En un momento podrás comenzar.</p>
+      <div class="wf-ai-recovery" id="wfAiRecovery" hidden>
+        <button class="wf-ai-retry" id="wfAiRetry" type="button">Reintentar</button>
+        <a href="https://conversa.workfulness.cl" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script src="assets/ai-panel.js" defer></script>
 
 <script>
 // Header shadow on scroll
