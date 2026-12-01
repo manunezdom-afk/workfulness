@@ -1,10 +1,9 @@
 /* The panel uses the landing page's existing forest / paper palette. */
 html.wf-ai-scroll-lock{overflow:hidden;scrollbar-gutter:stable}
-body.wf-ai-scroll-lock{position:fixed;top:var(--wf-ai-scroll-top);left:0;right:0;overflow:hidden}
-.wf-ai-dialog{box-sizing:border-box;width:min(1180px,calc(100% - 64px));height:min(880px,calc(100dvh - 64px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--graphite-700);overflow:hidden;opacity:0;transform:translateY(18px) scale(.99);transition:opacity .24s var(--ease),transform .28s var(--ease);box-shadow:0 24px 80px rgba(22,32,27,.16)}
+.wf-ai-dialog{box-sizing:border-box;width:min(1180px,calc(100% - 64px));height:min(880px,calc(100dvh - 64px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--graphite-700);overflow:hidden;opacity:0;transition:opacity .12s ease-out;box-shadow:0 24px 80px rgba(22,32,27,.16)}
 .wf-ai-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.wf-ai-dialog.is-visible{opacity:1;transform:translateY(0) scale(1)}
-.wf-ai-dialog::backdrop{background:rgba(30,40,34,0);backdrop-filter:blur(0);transition:background .24s var(--ease),backdrop-filter .24s var(--ease)}
+.wf-ai-dialog.is-visible{opacity:1}
+.wf-ai-dialog::backdrop{background:rgba(30,40,34,0);backdrop-filter:blur(0);transition:background .12s ease-out,backdrop-filter .12s ease-out}
 .wf-ai-dialog.is-visible::backdrop{background:rgba(30,40,34,.32);backdrop-filter:blur(3px)}
 .wf-ai-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--bone)}
 .wf-ai-identity{display:flex;align-items:center;gap:24px;min-width:0}
@@ -15,8 +14,8 @@ body.wf-ai-scroll-lock{position:fixed;top:var(--wf-ai-scroll-top);left:0;right:0
 .wf-ai-close-label{display:none}
 .wf-ai-close:focus-visible,.wf-ai-retry:focus-visible,.wf-ai-recovery a:focus-visible{outline:2px solid var(--forest-600);outline-offset:3px}
 .wf-ai-content{position:relative;min-height:0;overflow:hidden;background:var(--paper)}
-.wf-ai-frame{display:block;width:100%;height:100%;border:0;background:var(--paper);opacity:0;visibility:hidden;transition:opacity .25s var(--ease)}
-.wf-ai-content.is-ready .wf-ai-frame{opacity:1;visibility:visible}
+.wf-ai-frame{display:block;width:100%;height:100%;border:0;background:var(--paper);visibility:hidden}
+.wf-ai-content.is-ready .wf-ai-frame{visibility:visible}
 .wf-ai-status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:32px;text-align:center;overflow:auto}
 .wf-ai-status[hidden],.wf-ai-recovery[hidden]{display:none}
 .wf-ai-status h3{font-size:clamp(24px,3vw,32px);font-weight:300;line-height:1.3;max-width:420px}
@@ -47,7 +46,6 @@ body.wf-ai-scroll-lock{position:fixed;top:var(--wf-ai-scroll-top);left:0;right:0
   .wf-ai-identity h2{padding-left:10px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .wf-ai-dialog,.wf-ai-dialog::backdrop,.wf-ai-frame,.wf-ai-close{transition:none}
-  .wf-ai-dialog{transform:none}
+  .wf-ai-dialog,.wf-ai-dialog::backdrop,.wf-ai-close{transition:none}
   .wf-ai-loader{animation:none}
 }

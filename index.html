@@ -845,7 +845,7 @@ body.menu-open{overflow:hidden}
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.4zM12 22a10 10 0 0 1-5.2-1.4L2 22l1.4-4.7A10 10 0 0 1 12 2a10 10 0 0 1 0 20zm0-18.3a8.3 8.3 0 0 0-7 12.7l-.8 2.8 2.9-.8a8.3 8.3 0 1 0 4.9-14.7z"/></svg>
 </a>
 
-<!-- The conversation loads only when opened and stays mounted between visits. -->
+<!-- The conversation is prepared on intent and stays mounted between visits. -->
 <dialog class="wf-ai-dialog" id="wfAiDialog" aria-labelledby="wfAiTitle">
   <header class="wf-ai-toolbar">
     <div class="wf-ai-identity">
@@ -859,7 +859,7 @@ body.menu-open{overflow:hidden}
     </button>
   </header>
   <div class="wf-ai-content" id="wfAiContent" aria-busy="true">
-    <div class="wf-ai-status" id="wfAiStatus" role="status" aria-live="polite">
+    <div hidden class="wf-ai-status" id="wfAiStatus" role="status" aria-live="polite">
       <span class="wf-ai-loader" aria-hidden="true"></span>
       <h3 id="wfAiStatusTitle">Preparando tu espacio de conversación</h3>
       <p id="wfAiStatusText">En un momento podrás comenzar.</p>
@@ -897,7 +897,8 @@ const toggleMenu = (force) => {
   mobileNav.setAttribute('aria-hidden', !open);
 };
 menuToggle.addEventListener('click', () => toggleMenu());
-mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+// Keep the invoking menu steady behind the conversation and restore focus on return.
+mobileNav.querySelectorAll('a:not([data-ai-open])').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 
 // Email obfuscation — build mailto: at runtime
 document.querySelectorAll('[data-em]').forEach(el => {
