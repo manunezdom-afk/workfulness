@@ -10,6 +10,7 @@
   const statusTitle = document.getElementById('wfAiStatusTitle');
   const statusText = document.getElementById('wfAiStatusText');
   const recovery = document.getElementById('wfAiRecovery');
+  const finishButton = document.getElementById('wfAiFinish');
   const closeButton = document.getElementById('wfAiClose');
   let frame;
   let ready = false;
@@ -90,11 +91,19 @@
       content.classList.add('is-ready');
       content.setAttribute('aria-busy', 'false');
       if (dialog.open) showWhenReady();
+    } else if (event.data?.type === 'wf:finish-available' && finishButton) {
+      finishButton.hidden = false;
+      frame.contentWindow.postMessage({type: 'wf:finish-hosted'}, conversationOrigin);
     } else if (event.data?.type === 'wf:close' && dialog.open) {
       dialog.close();
     }
   });
 
+  finishButton?.addEventListener('click', () => {
+    if (!dialog.open || finishButton.hidden || !frame) return;
+    frame.focus({preventScroll: true});
+    frame.contentWindow.postMessage({type: 'wf:request-finish'}, conversationOrigin);
+  });
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     clearTimers();
@@ -109,6 +118,7 @@
     frame.remove();
     frame = null;
     ready = false;
+    if (finishButton) finishButton.hidden = true;
     content.classList.remove('is-ready');
     content.setAttribute('aria-busy', 'true');
     prepareConversation();
