@@ -174,14 +174,41 @@ section{padding:140px 0;position:relative}
 .program:hover .arrow-small{background:var(--forest-600);border-color:var(--forest-600);color:var(--paper)}
 
 /* ======= CLIENTES & CASOS ======= */
-.section-clients{background:var(--paper-2)}
-.clients-head{margin-bottom:64px}
-.clients-head h2{font-size:clamp(42px,4.8vw,60px);line-height:1.05;max-width:760px}
-.client-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:80px}
-.client-logo{padding:48px clamp(12px,2vw,32px);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font-family:var(--serif);font-size:28px;font-weight:300;color:var(--graphite-700);letter-spacing:-.01em;transition:color .25s var(--ease)}
-.client-logo:last-child{border-right:0}
-.client-logo-img{width:100%;height:auto}
-.client-logo:hover{color:var(--forest-600)}
+.section-clients{background:var(--paper-2);padding-top:0;scroll-margin-top:73px}
+.client-gallery{isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse 62% 93% at 50% 76%,#30544a,#132f28 89%);color:#f9f7ed;padding:clamp(45px,4vw,68px) 0 40px;margin-bottom:clamp(40px,6vw,80px)}
+.client-gallery .eyebrow{color:#c5d0b5;gap:14px;display:flex;justify-content:center;line-height:1.45}
+.client-gallery .eyebrow::before,.client-gallery .eyebrow::after{content:"";width:32px;height:1px;background:currentColor}
+.client-gallery h2{margin:21px auto 15px;font-size:clamp(52px,5.2vw,78px);max-width:90%;color:inherit;font-weight:300;letter-spacing:-.038em;line-height:1.04}
+.client-gallery em{color:#cddcbf}
+.client-gallery p{color:#cedbd0;font-size:18px;line-height:1.58;max-width:90%;margin:auto}
+.client-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1700px;margin:24px auto 0}
+.client-logo{background:linear-gradient(120deg,#fffef9,#f0eee5);border-radius:13px;box-shadow:0 12px 29px -12px #071d19a8;display:flex;align-items:center;justify-content:center;width:200px;aspect-ratio:1/.638}
+.client-logo img{width:var(--brand-width);height:auto;pointer-events:none}
+.client-gallery.is-ready .client-logos{display:block;position:relative;overflow:hidden;height:clamp(255px,22vw,362px);margin-top:12px;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.client-gallery.is-ready .client-logos:active{cursor:grabbing}
+.client-gallery.is-ready .client-logo{position:absolute;left:50%;top:50%;width:var(--card-width);backface-visibility:hidden}
+.client-nav{display:none}
+.is-ready .client-nav{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px)}
+.client-nav button{color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer;touch-action:manipulation}
+.client-nav button:focus-visible{outline:2px solid #e0ebcd;outline-offset:3px}
+.client-nav .circle{width:44px;height:44px;border-radius:50%;border:1px solid #c5d7c660;display:grid;place-items:center}
+.client-nav .circle:hover{background:#ffffff22}
+.client-nav svg{width:21px;display:block}
+.client-caption{min-width:190px;font-size:18px;line-height:1.45;letter-spacing:.005em}
+.client-index{display:flex;gap:6px;justify-content:center}
+.client-index button{width:25px;height:26px;position:relative}
+.client-index button:before,.client-index button:after{content:'';position:absolute;inset:12px 0;background:#ffffff40}
+.client-index button:after{background:#dbe9c8;transform:scaleX(var(--progress,0));transform-origin:left}
+.client-play[aria-label^="Pausar"] .play-icon,.client-play[aria-label^="Reproducir"] .pause-icon{display:none}
+@media(max-width:760px){
+  .client-gallery{padding:40px 0 32px}
+  .client-gallery h2{font-size:clamp(40px,10.5vw,57px);margin:20px auto}
+  .client-gallery p{font-size:16px;max-width:84%}
+  .client-gallery.is-ready .client-logos{height:225px;margin-top:7px}
+  .client-caption{min-width:150px;font-size:16px}
+  .is-ready .client-nav{gap:clamp(5px,2vw,10px)}
+}
+@media(max-width:640px){.section-clients{scroll-margin-top:65px}}
 .cases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .case-card{background:var(--bone);border:1px solid var(--line);border-radius:10px;padding:48px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .case-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(40,50,45,.18)}
@@ -329,9 +356,7 @@ body.menu-open{overflow:hidden}
 }
 @media (max-width:640px){
   .container{padding:0 20px}
-  .ail-cards,.testimonials-grid,.client-logos{grid-template-columns:1fr}
-  .client-logo{padding:28px 20px;border-right:0;border-bottom:1px solid var(--line)}
-  .client-logo:last-child{border-bottom:0}
+  .ail-cards,.testimonials-grid{grid-template-columns:1fr}
   .process-steps{grid-template-columns:1fr}
   .step{border-right:0;border-bottom:1px solid rgba(247,245,240,.12)}
   .program{grid-template-columns:48px 1fr 40px;gap:16px}
@@ -349,7 +374,7 @@ body.menu-open{overflow:hidden}
   .hero .body{font-size:15px;margin-top:20px}
   .hero-actions{margin-top:32px}
   .ail-head h2,.process-head h2,.programs-head h2{font-size:clamp(32px,8.5vw,42px);line-height:1.06}
-  .plum-text h2,.alianza-text h2,.testimonials-head h2,.clients-head h2{font-size:clamp(30px,8vw,40px);line-height:1.08}
+  .plum-text h2,.alianza-text h2,.testimonials-head h2{font-size:clamp(30px,8vw,40px);line-height:1.08}
   .contact-grid h2{font-size:clamp(34px,9.2vw,46px);line-height:1.05}
   .section-team h2{font-size:clamp(32px,8.5vw,42px)}
   .lead{font-size:18px}
@@ -626,19 +651,34 @@ body.menu-open{overflow:hidden}
 
 <!-- ============= CLIENTES & CASOS ============= -->
 <section class="section-clients" id="clientes" data-screen-label="06 Clientes">
+  <div class="client-gallery" role="region" aria-roledescription="carrusel" aria-label="Clientes de Workfulness">
+    <div class="eyebrow">Clientes y casos</div>
+    <h2>Liderazgo <em>en la práctica.</em></h2>
+    <p>Organizaciones que han trabajado con Workfulness.</p>
+    <div class="client-logos">
+      <div class="client-logo" style="--brand-width:58.5%"><img src="assets/logo-sodimac.svg" alt="Sodimac"></div>
+      <div class="client-logo" style="--brand-width:30.4%"><img src="assets/logo-menzies.svg" alt="Menzies Aviation"></div>
+      <div class="client-logo" style="--brand-width:53.2%"><img src="assets/logo-agunsa.png" alt="Agunsa"></div>
+      <div class="client-logo" style="--brand-width:52%"><img src="assets/logo-iberia.svg" alt="Iberia"></div>
+      <div class="client-logo" style="--brand-width:60.3%"><img src="assets/logo-kaufmann.svg" alt="Kaufmann"></div>
+    </div>
+    <div class="client-nav">
+      <button type="button" class="circle client-prev" aria-label="Cliente anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      </button>
+      <div class="client-caption">
+        <span class="client-name"></span>
+        <div class="client-index"></div>
+      </div>
+      <button type="button" class="circle client-next" aria-label="Cliente siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg>
+      </button>
+      <button type="button" class="circle client-play" aria-label="Pausar galería">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M7 4l13 8-13 8z"/></svg>
+      </button>
+    </div>
+  </div>
   <div class="container">
-    <div class="clients-head reveal">
-      <div class="eyebrow">Clientes y casos</div>
-      <h2 style="margin-top:24px">Aplicación en organizaciones que enfrentan contextos de alta exigencia.</h2>
-      <p style="max-width:700px;margin-top:24px;color:var(--graphite-500);font-size:16px;line-height:1.7">Workfulness ha acompañado procesos de liderazgo, coaching y mindfulness aplicado en organizaciones con coordinación operativa, alta exigencia y procesos de transformación cultural.</p>
-    </div>
-    <div class="client-logos reveal-stagger">
-      <div class="client-logo"><img src="assets/logo-sodimac.svg" alt="Sodimac" class="client-logo-img" style="max-width:130px"></div>
-      <div class="client-logo"><img src="assets/logo-menzies.svg" alt="Menzies Aviation" class="client-logo-img" style="max-width:80px"></div>
-      <div class="client-logo"><img src="assets/logo-agunsa.png" alt="Agunsa" class="client-logo-img" style="max-width:120px"></div>
-      <div class="client-logo"><img src="assets/logo-iberia.svg" alt="Iberia" class="client-logo-img" style="max-width:120px"></div>
-      <div class="client-logo"><img src="assets/logo-kaufmann.svg" alt="Kaufmann" class="client-logo-img" style="max-width:138px"></div>
-    </div>
     <div class="cases reveal-stagger">
       <div class="case-card">
         <span class="tag">Caso aplicado</span>
@@ -949,6 +989,169 @@ const heroIO = new IntersectionObserver((entries) => {
   });
 }, {threshold: 0.6});
 heroNums.forEach(el => heroIO.observe(el));
+</script>
+<script>
+// Galería de clientes
+(() => {
+  const gallery = document.querySelector('.client-gallery');
+  const track = gallery.querySelector('.client-logos');
+  const label = gallery.querySelector('.client-name');
+  const play = gallery.querySelector('.client-play');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = Array.from(track.children);
+  const count = cards.length;
+  const names = cards.map(card => card.querySelector('img').alt);
+  const dots = names.map((name, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Ver ' + name);
+    button.addEventListener('click', () => move(i));
+    gallery.querySelector('.client-index').append(button);
+    return button;
+  });
+
+  // Una segunda vuelta mantiene los laterales visibles al cruzar el último logo.
+  cards.forEach(card => track.append(card.cloneNode(true)));
+  track.setAttribute('aria-hidden', 'true');
+  const panels = Array.from(track.children);
+  const wrap = (value, total) => ((value % total) + total) % total;
+  const ease = t => t*t*t*(10 + t*(-15 + 6*t));
+  const period = 2800;
+  let width, active = -1, position = 0, elapsed = 0, transition = null;
+  let paused = motion.matches, visible = false, frame = 0, last = 0, pointer = null;
+
+  function render() {
+    const current = wrap(Math.round(position), count);
+    if (active !== current) {
+      active = current;
+      label.textContent = names[active];
+      dots.forEach((dot, i) => {
+        dot.setAttribute('aria-pressed', String(i === active));
+        dot.style.setProperty('--progress', 0);
+      });
+    }
+    const progress = paused || transition?.manual ? 1 : Math.min(1, (elapsed + 300) / period);
+    dots[active].style.setProperty('--progress', progress);
+    panels.forEach((panel, i) => {
+      const d = wrap(i - position + count, panels.length) - count;
+      const a = Math.abs(d);
+      panel.style.display = a < 3.15 ? 'flex' : 'none';
+      if (a >= 3.15) return;
+      const x = width * d * (1.009 - .076 * Math.min(a, 2.8));
+      const y = width * (.052 * Math.min(a, 2.9)**1.52 - .016);
+      const scale = 1 - .14 * Math.min(1, a) - .083 * Math.max(0, a - 1);
+      const rotation = -Math.sign(d) * Math.min(1, a) * 23;
+      panel.style.zIndex = Math.round(100 - 20*a);
+      panel.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) perspective(1000px) rotateY(${rotation}deg) rotateZ(${d*2.1}deg) scale(${scale})`;
+      panel.style.opacity = (1 - .22*Math.min(a, 3)) * (1 - ease(Math.max(0, (a-2.4)/.75)));
+      panel.firstElementChild.style.filter = 'grayscale(' + ease(Math.min(1, a)) + ')';
+    });
+  }
+
+  function measure() {
+    const w = track.clientWidth;
+    width = Math.min(375, Math.max(w * .257, Math.min(w * .70, 280)));
+    track.style.setProperty('--card-width', width + 'px');
+    render();
+  }
+
+  function requestTick() {
+    if (!frame && visible && !document.hidden && (!paused || transition?.manual)) {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(now) {
+    frame = 0;
+    if (!visible || document.hidden || (paused && !transition?.manual)) return;
+    const dt = last ? Math.min(now - last, 80) : 0;
+    last = now;
+    if (!paused) elapsed += dt;
+    if (!transition && elapsed >= period * .635) {
+      transition = { from: position, to: position + 1, duration: period * .365, time: 0 };
+    }
+    if (transition) {
+      const t = transition;
+      t.time += dt;
+      position = t.from + (t.to - t.from) * ease(Math.min(1, t.time / t.duration));
+      if (t.time >= t.duration) {
+        position = wrap(t.to, count);
+        transition = null;
+        elapsed = 0;
+      }
+      render();
+    } else {
+      dots[active].style.setProperty('--progress', (elapsed + 300) / period);
+    }
+    requestTick();
+  }
+
+  function move(index) {
+    const delta = wrap(index - position + count/2, count) - count/2;
+    const target = Math.round(position + delta);
+    elapsed = 0;
+    if (motion.matches || Math.abs(delta) < .001) {
+      position = wrap(target, count);
+      transition = null;
+      render();
+    } else {
+      transition = { from: position, to: target, duration: 730, time: 0, manual: true };
+    }
+    requestTick();
+  }
+
+  function step(direction) {
+    move((transition?.manual ? transition.to : Math.round(position)) + direction);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    if (paused && !transition?.manual) {
+      transition = null;
+      position = Math.round(position);
+      elapsed = 0;
+    }
+    play.setAttribute('aria-label', paused ? 'Reproducir galería' : 'Pausar galería');
+    label.setAttribute('aria-live', paused ? 'polite' : 'off');
+    last = 0;
+    render();
+    requestTick();
+  }
+
+  gallery.querySelector('.client-prev').onclick = () => step(-1);
+  gallery.querySelector('.client-next').onclick = () => step(1);
+  play.onclick = () => setPaused(!paused);
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  track.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    pointer = { id: e.pointerId, x: e.clientX, panel: e.target.closest('.client-logo') };
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointercancel', () => { pointer = null; });
+  track.addEventListener('pointerup', e => {
+    if (e.pointerId !== pointer?.id) return;
+    const dx = pointer.x - e.clientX;
+    if (Math.abs(dx) > 28) step(Math.sign(dx));
+    else if (pointer.panel) move(panels.indexOf(pointer.panel) % count);
+    pointer = null;
+  });
+  motion.addEventListener('change', () => setPaused(motion.matches));
+  document.addEventListener('visibilitychange', () => { last = 0; requestTick(); });
+  gallery.classList.add('is-ready');
+  measure();
+  setPaused(paused);
+  new ResizeObserver(measure).observe(track);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    last = 0;
+    requestTick();
+  }).observe(track);
+})();
 </script>
 </body>
 </html>
