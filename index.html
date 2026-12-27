@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Workfulness — Arquitectura Interna del Liderazgo | Consultoría Chile</title>
-<meta name="description" content="Consultoría boutique chilena en liderazgo consciente, coaching organizacional y mindfulness aplicado. Modelo AIL™ para empresas de alta exigencia.">
+<meta name="theme-color" content="#161a18">
+<title>Workfulness | Liderazgo, mindfulness y coaching organizacional</title>
+<meta name="description" content="Desarrollamos líderes y equipos con el modelo AIL™ de Workfulness. Mindfulness aplicado a organizaciones, coaching ejecutivo y coaching de equipos. Santiago, Chile.">
+<link rel="preload" href="Manrope_400Regular.ttf" as="font" crossorigin>
+<link rel="preload" href="inicio.webp" as="image">
+<link rel="icon" href="arbol.png" type="image/png">
+<link rel="stylesheet" href="workfulness.css">
+<script src="cabecera.js" defer></script>
+<script src="workfulness.js" defer></script>
+<script src="arbol.js" defer></script>
 <meta name="author" content="Workfulness">
-<meta name="theme-color" content="#506058">
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="canonical" href="https://workfulness.cl/">
-
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Workfulness">
@@ -23,1149 +25,199 @@
 <meta property="og:image" content="https://workfulness.cl/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Workfulness — Arquitectura Interna del Liderazgo">
 <meta name="twitter:description" content="Consultoría boutique en liderazgo consciente, coaching organizacional y mindfulness aplicado a empresas.">
 <meta name="twitter:image" content="https://workfulness.cl/assets/og-image.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ai-panel.css">
-<style>
-:root{
-  --forest-900:#2a3530; --forest-800:#3a4942; --forest-700:#485851;
-  --forest-600:#506058; --forest-500:#6c7d74; --forest-400:#8c9a92;
-  --forest-300:#b3bcb6; --forest-200:#d4dad6; --forest-100:#e8ebe9; --forest-50:#f3f5f4;
-  --graphite-900:#1f1f1f; --graphite-700:#404040; --graphite-500:#6b6b6b; --graphite-400:#8c8c8c; --graphite-300:#b8b8b8;
-  --paper:#f7f5f0; --paper-2:#efece4; --bone:#fbfaf6; --line:#e0ddd5; --line-strong:#c9c5bb;
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --container:1240px;
-  --serif:'Fraunces','Times New Roman',Georgia,serif;
-  --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--graphite-700);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-feature-settings:"liga" 0,"dlig" 0,"clig" 0;font-variant-ligatures:no-common-ligatures no-discretionary-ligatures;font-variation-settings:"WONK" 0;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--graphite-900);margin:0;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;font-feature-settings:"liga" 0,"dlig" 0,"clig" 0;font-variant-ligatures:no-common-ligatures no-discretionary-ligatures;font-variation-settings:"WONK" 0}
-
-.container{max-width:var(--container);margin:0 auto;padding:0 32px}
-.eyebrow{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--forest-600);display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:24px;height:1px;background:var(--forest-600)}
-.lead{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.5;color:var(--graphite-900);font-feature-settings:"liga" 0,"dlig" 0,"clig" 0;font-variant-ligatures:no-common-ligatures no-discretionary-ligatures}
-section{padding:140px 0;position:relative}
-.section-tight{padding:104px 0}
-
-/* ======= HEADER ======= */
-.header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);background:rgba(247,245,240,.78);border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease)}
-.header.scrolled{border-bottom-color:var(--line);background:rgba(247,245,240,.92)}
-.header-inner{display:flex;align-items:center;height:72px;gap:48px}
-.logo{display:flex;align-items:center;gap:8px;height:30px}
-.logo img{height:30px;width:auto}
-.nav{display:flex;gap:32px;margin-left:auto}
-.nav a{font-size:14px;color:var(--graphite-700);font-weight:500;position:relative;padding:6px 0;transition:color .2s var(--ease)}
-.nav a::after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--forest-600);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.nav a:hover{color:var(--graphite-900)}
-.nav a:hover::after{transform:scaleX(1)}
-.cta-header{font-size:13px;font-weight:500;background:var(--graphite-900);color:var(--paper);padding:10px 18px;border-radius:6px;transition:background .2s var(--ease)}
-.cta-header:hover{background:var(--forest-700)}
-
-/* ======= BTN ======= */
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 28px;border-radius:8px;border:0;cursor:pointer;transition:all .2s var(--ease);letter-spacing:.005em}
-.btn-primary{background:var(--forest-600);color:var(--paper)}
-.btn-primary:hover{background:var(--forest-700);transform:translateY(-1px)}
-.btn-secondary{background:transparent;color:var(--graphite-900);border:1px solid var(--line-strong)}
-.btn-secondary:hover{border-color:var(--forest-600);background:var(--forest-50)}
-.btn-ghost{padding:0;background:transparent;color:var(--graphite-900);font-weight:500}
-.btn-ghost .arrow{transition:transform .3s var(--ease);display:inline-block}
-.btn-ghost:hover .arrow{transform:translateX(6px)}
-.btn-ghost:hover{color:var(--forest-600)}
-
-/* ======= HERO ======= */
-.hero{padding:200px 0 140px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:end}
-.hero h1{font-size:clamp(56px,7.2vw,108px);line-height:.96;letter-spacing:-.025em;font-weight:300}
-.hero h1 em{font-style:italic;font-weight:300;color:var(--forest-600)}
-.hero .sub{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.5;color:var(--graphite-700);max-width:520px;margin-top:36px}
-.hero .body{font-size:16px;color:var(--graphite-500);max-width:480px;margin-top:24px;line-height:1.65}
-.hero-actions{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap}
-.hero-meta{padding-bottom:8px}
-.hero-mark{margin:0 auto 32px;max-width:300px;width:100%;display:block;animation:hero-mark-breathe 11s ease-in-out infinite;transform-origin:50% 60%}
-.hero-mark img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
-@keyframes hero-mark-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-@media (prefers-reduced-motion: reduce){.hero-mark{animation:none}}
-.hero-meta .stat{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline}
-.hero-meta .num{min-width:48px}
-.hero-meta .stat:last-child{border-bottom:1px solid var(--line)}
-.hero-meta .num{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--forest-600);line-height:1}
-.hero-meta .lbl{font-size:13px;color:var(--graphite-500);line-height:1.45}
-.hero-meta .lbl b{color:var(--graphite-900);font-weight:600;display:block;font-size:14px;margin-bottom:2px}
-
-/* Subtle sage tint behind hero */
-.hero::before{content:"";position:absolute;top:-200px;right:-150px;width:700px;height:700px;background:radial-gradient(circle at center,var(--forest-50) 0%,transparent 60%);z-index:-1;pointer-events:none}
-
-/* ======= AIL MODEL ======= */
-.section-ail{background:var(--paper-2)}
-.ail-head{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-bottom:80px;align-items:start}
-.ail-head h2{font-size:clamp(42px,4.8vw,68px);line-height:1.02}
-.ail-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.ail-card{background:var(--bone);border:1px solid var(--line);border-radius:10px;padding:36px 32px;min-height:300px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
-.ail-card:hover{transform:translateY(-4px);box-shadow:0 1px 1px rgba(40,50,45,.04),0 24px 48px -20px rgba(40,50,45,.18);border-color:var(--forest-300)}
-.ail-card .num{font-family:var(--serif);font-size:14px;font-weight:400;color:var(--forest-600);letter-spacing:.04em}
-.ail-card h3{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.15;margin-top:auto;color:var(--graphite-900)}
-.ail-card p{font-size:14.5px;color:var(--graphite-500);line-height:1.55;margin-top:14px}
-.ail-card .glyph{width:36px;height:36px;border-radius:50%;border:1px solid var(--forest-300);display:flex;align-items:center;justify-content:center;margin-top:24px}
-.ail-card .glyph svg{width:18px;height:18px;stroke:var(--forest-600);stroke-width:1.4;fill:none}
-
-/* ======= PLUM VILLAGE ======= */
-.plum-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:96px;align-items:center}
-.plum-text h2{font-size:clamp(40px,4.4vw,60px);line-height:1.05;margin-top:24px}
-.plum-text .body{margin-top:28px;font-size:17px;line-height:1.7;color:var(--graphite-700)}
-.plum-cap{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--graphite-500);letter-spacing:.02em;font-style:italic;font-family:var(--serif)}
-.plum-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 280px;gap:14px;position:relative}
-.photo{position:relative;overflow:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.photo.has-photo{background:#e0ddd5}
-.photo.has-photo .ph-icon,.photo.has-photo .ph-label{display:none}
-.photo{background:var(--forest-100);border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
-.photo .ph-label{position:absolute;bottom:14px;left:14px;font-size:11px;color:var(--graphite-500);letter-spacing:.08em;text-transform:uppercase;font-weight:500;background:rgba(247,245,240,.92);padding:6px 10px;border-radius:4px;backdrop-filter:blur(4px)}
-.photo .ph-icon{width:48px;height:48px;opacity:.45;stroke:var(--forest-600);stroke-width:1.2;fill:none}
-.plum-photos .p1{grid-column:1;grid-row:1/3;background:linear-gradient(135deg,#9faaa3 0%,#5e6b65 100%)}
-.plum-photos .p2{grid-column:2;grid-row:1;background:linear-gradient(135deg,#cbd1cc 0%,#9aa49d 100%)}
-.plum-photos .p3{grid-column:2;grid-row:2;background:linear-gradient(135deg,#aab3ad 0%,#727f78 100%)}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,28,24,.25) 100%);pointer-events:none}
-.plum-photos .photo.is-doc{background:var(--bone)}
-.plum-photos .photo.is-doc img{object-fit:contain}
-.plum-photos .photo.is-doc::after{display:none}
-
-/* Principio del Modelo AIL */
-#wf-principio-ail{margin:0;padding:clamp(36px,7.5vw,80px) 6%;background:#e2ebde;text-align:center;scroll-margin-top:74px}
-#wf-principio-ail blockquote{margin:0 auto;max-width:29em;border:0;padding:0;color:#243a30;text-wrap:balance;font:400 clamp(21px,4.1vw,38px)/1.32 var(--serif);letter-spacing:-.022em}
-#wf-principio-ail em{font-style:italic;color:#365f43}
-#wf-principio-ail figcaption{margin:24px auto 0;color:#415747;font:400 14px/1.5 var(--sans);text-wrap:balance}
-#wf-principio-ail figcaption::before{content:"";display:block;background:#89a386;width:40px;height:1px;margin:0 auto 18px}
-#wf-principio-ail strong{display:block;color:#263d32;font-weight:600;font-size:16px;margin-bottom:3px}
-@media(prefers-reduced-motion:reduce){#wf-principio-ail .reveal{opacity:1;transform:none;transition:none}}
-
-/* ======= CÓMO TRABAJAMOS ======= */
-.section-process{background:var(--forest-900);color:var(--paper)}
-.section-process h2{color:var(--paper)}
-.process-head{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-bottom:88px;align-items:end}
-.process-head h2{font-size:clamp(42px,4.8vw,68px);line-height:1.02}
-.process-head .lead{color:rgba(247,245,240,.78);font-size:20px}
-.process-head .eyebrow{color:var(--forest-300)}
-.process-head .eyebrow::before{background:var(--forest-300)}
-.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(247,245,240,.12)}
-.step{padding:40px 28px;border-right:1px solid rgba(247,245,240,.12);position:relative}
-.step:first-child{padding-left:0}
-.step:last-child{border-right:0;padding-right:0}
-.step .stp-num{font-family:var(--serif);font-size:13px;color:var(--forest-300);letter-spacing:.1em;font-weight:400}
-.step h3{color:var(--paper);font-size:22px;font-weight:400;line-height:1.2;margin-top:48px;font-family:var(--serif)}
-.step p{font-size:14.5px;color:rgba(247,245,240,.7);line-height:1.6;margin-top:16px}
-.step::before{content:"";position:absolute;top:-1px;left:0;width:32px;height:1px;background:rgba(247,245,240,.45);transition:width .5s var(--ease),background .5s var(--ease)}
-.step:not(:first-child)::before{left:28px}
-.step:hover::before{width:60%;background:var(--paper)}
-
-/* ======= PROGRAMAS ======= */
-.programs-head{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-bottom:80px;align-items:end}
-.programs-head h2{font-size:clamp(42px,4.8vw,68px);line-height:1.02}
-.programs-list{display:grid;gap:0;border-top:1px solid var(--line)}
-.program{display:grid;grid-template-columns:80px 1.2fr 2fr 200px;gap:40px;padding:36px 0;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .25s var(--ease),padding .25s var(--ease)}
-.program:hover{background:var(--paper-2);padding-left:24px;padding-right:24px}
-.program .pn{font-family:var(--serif);font-size:14px;color:var(--forest-600);letter-spacing:.04em}
-.program h3{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.15}
-.program .desc{font-size:15px;color:var(--graphite-500);line-height:1.55}
-.program .meta{font-size:12px;color:var(--graphite-500);text-align:right}
-.program .arrow-small{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;margin-left:auto;transition:all .25s var(--ease)}
-.program:hover .arrow-small{background:var(--forest-600);border-color:var(--forest-600);color:var(--paper)}
-
-/* ======= CLIENTES & CASOS ======= */
-.section-clients{background:var(--paper-2);padding-top:0;scroll-margin-top:73px}
-.client-gallery{isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse 62% 93% at 50% 76%,#30544a,#132f28 89%);color:#f9f7ed;padding:clamp(45px,4vw,68px) 0 40px;margin-bottom:clamp(40px,6vw,80px)}
-.client-gallery .eyebrow{color:#c5d0b5;gap:14px;display:flex;justify-content:center;line-height:1.45}
-.client-gallery .eyebrow::before,.client-gallery .eyebrow::after{content:"";width:32px;height:1px;background:currentColor}
-.client-gallery h2{margin:21px auto 15px;font-size:clamp(52px,5.2vw,78px);max-width:90%;color:inherit;font-weight:300;letter-spacing:-.038em;line-height:1.04}
-.client-gallery em{color:#cddcbf}
-.client-gallery p{color:#cedbd0;font-size:18px;line-height:1.58;max-width:90%;margin:auto}
-.client-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1700px;margin:24px auto 0}
-.client-logo{background:linear-gradient(120deg,#fffef9,#f0eee5);border-radius:13px;box-shadow:0 12px 29px -12px #071d19a8;display:flex;align-items:center;justify-content:center;width:200px;aspect-ratio:1/.638}
-.client-logo img{width:var(--brand-width);height:auto;pointer-events:none}
-.client-gallery.is-ready .client-logos{display:block;position:relative;overflow:hidden;height:clamp(255px,22vw,362px);margin-top:12px;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
-.client-gallery.is-ready .client-logos:active{cursor:grabbing}
-.client-gallery.is-ready .client-logo{position:absolute;left:50%;top:50%;width:var(--card-width);backface-visibility:hidden}
-.client-nav{display:none}
-.is-ready .client-nav{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px)}
-.client-nav button{color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer;touch-action:manipulation}
-.client-nav button:focus-visible{outline:2px solid #e0ebcd;outline-offset:3px}
-.client-nav .circle{width:44px;height:44px;border-radius:50%;border:1px solid #c5d7c660;display:grid;place-items:center}
-.client-nav .circle:hover{background:#ffffff22}
-.client-nav svg{width:21px;display:block}
-.client-caption{min-width:190px;font-size:18px;line-height:1.45;letter-spacing:.005em}
-.client-index{display:flex;gap:6px;justify-content:center}
-.client-index button{width:25px;height:26px;position:relative}
-.client-index button:before,.client-index button:after{content:'';position:absolute;inset:12px 0;background:#ffffff40}
-.client-index button:after{background:#dbe9c8;transform:scaleX(var(--progress,0));transform-origin:left}
-.client-play[aria-label^="Pausar"] .play-icon,.client-play[aria-label^="Reproducir"] .pause-icon{display:none}
-@media(max-width:760px){
-  .client-gallery{padding:40px 0 32px}
-  .client-gallery h2{font-size:clamp(40px,10.5vw,57px);margin:20px auto}
-  .client-gallery p{font-size:16px;max-width:84%}
-  .client-gallery.is-ready .client-logos{height:225px;margin-top:7px}
-  .client-caption{min-width:150px;font-size:16px}
-  .is-ready .client-nav{gap:clamp(5px,2vw,10px)}
-}
-@media(max-width:640px){.section-clients{scroll-margin-top:65px}}
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.case-card{background:var(--bone);border:1px solid var(--line);border-radius:10px;padding:48px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.case-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(40,50,45,.18)}
-.case-card .tag{display:inline-flex;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-600);background:var(--forest-50);padding:5px 10px;border-radius:999px;width:fit-content}
-.case-card h3{font-family:var(--serif);font-size:28px;font-weight:400;margin-top:20px;line-height:1.2}
-.case-card .who{font-size:13px;color:var(--graphite-500);margin-top:8px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.case-card p{font-size:15px;color:var(--graphite-500);line-height:1.65;margin-top:24px}
-.case-card .cta-row{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
-
-/* ======= ALIANZA ======= */
-.alianza-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:96px;align-items:center}
-.alianza-photo{aspect-ratio:4/5;background:linear-gradient(135deg,#a8b0a9 0%,#5d6a63 100%);border-radius:10px;position:relative;overflow:hidden}
-.alianza-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,28,24,.4) 100%)}
-.alianza-photo .ph-label{position:absolute;bottom:20px;left:20px;font-size:11px;color:var(--graphite-500);letter-spacing:.08em;text-transform:uppercase;font-weight:500;background:rgba(247,245,240,.92);padding:8px 12px;border-radius:4px;z-index:2}
-.alianza-photo.has-photo{background:#e0ddd5}
-.alianza-photo.has-photo::after{display:none}
-.alianza-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.alianza-text h2{font-size:clamp(40px,4.4vw,58px);line-height:1.05;margin-top:24px}
-.alianza-text .who-block{margin-top:36px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.alianza-text .who-name{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--graphite-900)}
-.alianza-text .who-role{font-size:14px;color:var(--graphite-500);margin-top:6px;line-height:1.5}
-.alianza-text p{margin-top:28px;font-size:16.5px;color:var(--graphite-700);line-height:1.7}
-.alianza-cap{margin-top:24px;font-size:13px;color:var(--graphite-500);font-style:italic;font-family:var(--serif)}
-
-/* ======= EQUIPO ======= */
-.section-team{background:var(--paper-2)}
-.team-head{margin-bottom:72px}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.member{background:var(--bone);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:280px 1fr;gap:0;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.member:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(40,50,45,.18)}
-.member .photo-col{background:linear-gradient(135deg,#9aa49d 0%,#5d6a63 100%);min-height:340px;position:relative;overflow:hidden}
-.member .photo-col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,28,24,.35) 100%)}
-.member .photo-col .ph-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;opacity:.5;stroke:var(--paper);stroke-width:1.2;fill:none}
-.member .photo-col.has-photo{background:#e0ddd5}
-.member .photo-col.has-photo::after{display:none}
-.member .photo-col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.member .info{padding:36px 36px 36px 36px;display:flex;flex-direction:column}
-.member .role-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-600);font-weight:500}
-.member h3{font-family:var(--serif);font-size:26px;margin-top:14px;line-height:1.15;font-weight:400}
-.member .credentials{font-size:13.5px;color:var(--graphite-500);margin-top:8px;line-height:1.5;font-style:italic;font-family:var(--serif)}
-.member .bio{font-size:14.5px;color:var(--graphite-700);line-height:1.65;margin-top:18px}
-.member .li-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13px;color:var(--forest-600);font-weight:500;letter-spacing:.01em;text-decoration:none;align-self:flex-start;transition:color .2s var(--ease)}
-.member .li-link:hover{color:var(--forest-700)}
-.member .li-link svg{width:14px;height:14px;fill:currentColor}
-
-/* ======= TESTIMONIOS ======= */
-.testimonials-head{margin-bottom:72px;display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
-.testimonials-head h2{font-size:clamp(42px,4.8vw,60px);line-height:1.05}
-.testimonials-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.testimonial{background:var(--bone);border:1px solid var(--line);border-radius:10px;padding:36px;display:flex;flex-direction:column;min-height:280px}
-.testimonial .quote-mark{font-family:var(--serif);font-size:64px;line-height:.6;color:var(--forest-600);font-weight:300;margin-bottom:8px}
-.testimonial p{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--graphite-900);font-weight:300}
-.testimonial .attr{margin-top:auto;padding-top:24px;border-top:1px solid var(--line)}
-.testimonial .attr .name{font-size:14px;font-weight:600;color:var(--graphite-900)}
-.testimonial .attr .role{font-size:13px;color:var(--graphite-500);margin-top:3px}
-
-/* ======= CONTACTO ======= */
-.section-contact{background:var(--forest-900);color:var(--paper)}
-.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:96px;align-items:center}
-.contact-grid h2{color:var(--paper);font-size:clamp(48px,6vw,84px);line-height:1.02}
-.contact-grid h2 em{color:var(--forest-300);font-style:italic}
-.contact-grid .lead{color:rgba(247,245,240,.78);margin-top:32px;font-size:21px;max-width:540px}
-.contact-cta{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap}
-.contact-cta .btn-primary{background:var(--paper);color:var(--graphite-900)}
-.contact-cta .btn-primary:hover{background:var(--bone)}
-.contact-cta .btn-secondary{color:var(--paper);border-color:rgba(247,245,240,.3)}
-.contact-cta .btn-secondary:hover{border-color:var(--paper);background:rgba(247,245,240,.08)}
-.contact-info{padding:32px 0;border-top:1px solid rgba(247,245,240,.18);border-bottom:1px solid rgba(247,245,240,.18)}
-.contact-info .row{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-.contact-info .row + .row{border-top:1px solid rgba(247,245,240,.12)}
-.contact-info .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,245,240,.55);font-weight:500}
-.contact-info .val{font-family:var(--serif);font-size:20px;color:var(--paper);font-weight:300}
-
-/* ======= FOOTER ======= */
-.footer{background:var(--graphite-900);color:rgba(247,245,240,.7);padding:80px 0 48px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(247,245,240,.12)}
-.footer .logo-mini img{height:30px;filter:brightness(0) invert(1);opacity:.95}
-.footer .ft-tag{font-size:13px;color:rgba(247,245,240,.5);margin-top:16px;line-height:1.6;max-width:280px}
-.footer h4{font-family:var(--sans);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
-.footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.footer ul a{font-size:14px;color:rgba(247,245,240,.7);transition:color .2s var(--ease)}
-.footer ul a:hover{color:var(--paper)}
-.footer-bottom{padding-top:32px;display:flex;justify-content:space-between;font-size:12px;color:rgba(247,245,240,.45)}
-
-/* ======= MOBILE MENU ======= */
-.menu-toggle{display:none;background:transparent;border:0;padding:8px;margin-left:auto;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border-radius:6px;transition:background .2s var(--ease)}
-.menu-toggle:hover{background:var(--forest-50)}
-.menu-toggle span{display:block;width:22px;height:1.5px;background:var(--graphite-900);transition:transform .35s var(--ease),opacity .25s var(--ease)}
-.menu-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-.menu-toggle.open span:nth-child(2){opacity:0}
-.menu-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.mobile-nav{position:fixed;inset:72px 0 0 0;background:var(--paper);z-index:49;padding:40px 32px;display:none;flex-direction:column;gap:0;transform:translateY(-8px);opacity:0;transition:opacity .3s var(--ease),transform .35s var(--ease)}
-.mobile-nav.open{display:flex;opacity:1;transform:none;overflow-y:auto}
-.mobile-nav a{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--graphite-900);padding:18px 0;border-bottom:1px solid var(--line);transition:color .2s var(--ease),padding-left .25s var(--ease)}
-.mobile-nav a:hover{color:var(--forest-600);padding-left:8px}
-.mobile-nav .mobile-cta{margin-top:32px;background:var(--graphite-900);color:var(--paper);font-family:var(--sans);font-size:15px;font-weight:500;padding:18px 24px;border-radius:8px;text-align:center;border-bottom:0}
-.mobile-nav .mobile-cta:hover{background:var(--forest-700);padding-left:24px}
-body.menu-open{overflow:hidden}
-
-/* ======= WHATSAPP FLOATING ======= */
-.wa-float{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(20,28,24,.18),0 1px 3px rgba(20,28,24,.12);z-index:48;transition:transform .25s var(--ease),box-shadow .25s var(--ease);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none}
-.wa-float.shown{opacity:1;transform:none;pointer-events:auto}
-.wa-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,28,24,.22),0 2px 4px rgba(20,28,24,.14)}
-.wa-float svg{width:28px;height:28px;fill:#fff}
-.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:wa-pulse 2.2s var(--ease) infinite;opacity:.6}
-@keyframes wa-pulse{0%{transform:scale(1);opacity:.6}80%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
-
-/* ======= SOCIAL ICONS FOOTER ======= */
-[hidden]{display:none !important}
-.footer-social{display:flex;gap:12px;margin-top:24px}
-.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(247,245,240,.18);display:flex;align-items:center;justify-content:center;transition:border-color .2s var(--ease),background .2s var(--ease)}
-.footer-social a:hover{border-color:var(--paper);background:rgba(247,245,240,.06)}
-.footer-social svg{width:16px;height:16px;fill:rgba(247,245,240,.75);transition:fill .2s var(--ease)}
-.footer-social a:hover svg{fill:var(--paper)}
-
-/* ======= REVEAL ANIMS ======= */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.reveal-stagger > *{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal-stagger.in > *{opacity:1;transform:none}
-.reveal-stagger.in > *:nth-child(1){transition-delay:0ms}
-.reveal-stagger.in > *:nth-child(2){transition-delay:80ms}
-.reveal-stagger.in > *:nth-child(3){transition-delay:160ms}
-.reveal-stagger.in > *:nth-child(4){transition-delay:240ms}
-.reveal-stagger.in > *:nth-child(5){transition-delay:320ms}
-
-/* ======= RESPONSIVE ======= */
-@media (min-width:1025px) and (max-width:1200px){
-  .header-inner{gap:24px}
-  .nav{gap:18px}
-}
-@media (max-width:1024px){
-  .hero-grid,.ail-head,.process-head,.programs-head,.plum-grid,.alianza-grid,.contact-grid,.testimonials-head{grid-template-columns:1fr;gap:48px}
-  .ail-cards,.testimonials-grid{grid-template-columns:repeat(2,1fr)}
-  .process-steps{grid-template-columns:repeat(2,1fr)}
-  .step:nth-child(2n){border-right:0}
-  .cases,.team-grid{grid-template-columns:1fr}
-  .program{grid-template-columns:60px 1fr 200px;gap:24px}
-  .program .desc{display:none}
-  .nav{display:none}
-  .menu-toggle{display:flex}
-  .cta-header{display:none}
-  section{padding:96px 0}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
-}
-@media (max-width:640px){
-  .container{padding:0 20px}
-  .ail-cards,.testimonials-grid{grid-template-columns:1fr}
-  .process-steps{grid-template-columns:1fr}
-  .step{border-right:0;border-bottom:1px solid rgba(247,245,240,.12)}
-  .program{grid-template-columns:48px 1fr 40px;gap:16px}
-  .program .meta{display:none}
-  .member{grid-template-columns:1fr}
-  .member .photo-col{min-height:280px}
-  .hero{padding:128px 0 72px}
-  section{padding:80px 0}
-
-  /* Typography rescale */
-  body{font-size:16px}
-  h1,h2,h3,h4,p{overflow-wrap:break-word;word-wrap:break-word}
-  .hero h1{font-size:clamp(42px,11.5vw,58px);line-height:1.02;letter-spacing:-.02em}
-  .hero .sub{font-size:18px;margin-top:24px}
-  .hero .body{font-size:15px;margin-top:20px}
-  .hero-actions{margin-top:32px}
-  .ail-head h2,.process-head h2,.programs-head h2{font-size:clamp(32px,8.5vw,42px);line-height:1.06}
-  .plum-text h2,.alianza-text h2,.testimonials-head h2{font-size:clamp(30px,8vw,40px);line-height:1.08}
-  .contact-grid h2{font-size:clamp(34px,9.2vw,46px);line-height:1.05}
-  .section-team h2{font-size:clamp(32px,8.5vw,42px)}
-  .lead{font-size:18px}
-  .eyebrow{font-size:11px}
-
-  /* Grid items: avoid intrinsic min-content overflow */
-  .container,.container > *,.ail-head > *,.contact-grid > *,.plum-grid > *,
-  .alianza-grid > *,.process-head > *,.testimonials-head > *,.programs-head > *,
-  .hero-grid > *,.team-grid > *,.member > *,.ail-cards > *,
-  .process-steps > *,.programs-list > *,.cases > *,.testimonials-grid > *,
-  .footer-grid > *{min-width:0}
-
-  /* Hero: stats compact */
-  .hero-meta .stat{padding:14px 0;gap:14px}
-  .hero-meta .num{font-size:28px;min-width:44px}
-  .stat .num[style*="DEYGE"]{font-size:20px!important}
-
-  /* Program cards: tighter */
-  .program{padding:24px 0}
-  .program .pn{font-size:11px}
-  .program h3{font-size:20px}
-  .program .arrow-small{width:32px;height:32px}
-
-  /* AIL section padding */
-  .ail-head{margin-bottom:48px;gap:32px}
-
-  /* Process: dark section */
-  .process-steps .step{padding:32px 0}
-  .step h3{font-size:22px}
-
-  /* Plum Village photos: stack better */
-  .plum-photos{grid-template-columns:1fr;grid-template-rows:auto;gap:12px}
-  .plum-photos .p1,.plum-photos .p2,.plum-photos .p3{grid-column:1;grid-row:auto;aspect-ratio:4/3;min-height:220px}
-  .plum-photos .p1{aspect-ratio:3/4;min-height:340px}
-
-  /* Alianza */
-  .alianza-photo{max-width:100%}
-
-  /* Testimonials cards */
-  .testimonial{padding:32px 24px}
-  .testimonial p{font-size:15px}
-
-  /* Member card photo positioning */
-  .member .info{padding:28px 24px}
-  .member h3{font-size:24px}
-
-  /* Contact */
-  .section-contact{padding:80px 0}
-  .contact-grid{gap:32px}
-  .contact-info{padding:24px 0}
-  .contact-cta{flex-direction:column;align-items:stretch}
-  .contact-cta .btn{justify-content:center;text-align:center;width:100%}
-
-  /* Footer */
-  .footer-grid{grid-template-columns:1fr;gap:32px}
-  .footer{padding:64px 0 32px}
-
-  /* WhatsApp float: smaller */
-  .wa-float{width:48px;height:48px;bottom:18px;right:18px}
-  .wa-float svg{width:24px;height:24px}
-
-  /* Header: tighter logo */
-  .logo img{height:26px}
-  .header-inner{height:64px}
-  .mobile-nav{inset:64px 0 0 0;padding:32px 20px}
-  .mobile-nav a{font-size:24px;padding:14px 0}
-}
-
-@media (max-width:380px){
-  .container{padding:0 16px}
-  .hero h1{font-size:clamp(38px,11vw,48px)}
-  .contact-grid h2{font-size:clamp(32px,9vw,42px)}
-}
-</style>
 </head>
 <body>
-
-<!-- ============= HEADER ============= -->
-<header class="header" id="header">
-  <div class="container header-inner">
-    <a href="#" class="logo"><img src="assets/workfulness-logo-full.png" alt="Workfulness"></a>
-    <nav class="nav">
-      <a href="#ail">Modelo AIL™</a>
-      <a href="#programas">Programas</a>
-      <a href="#clientes">Clientes</a>
-      <a href="#equipo">Equipo</a>
-      <a href="#alianza">Alianza</a>
-      <a href="#contacto">Contacto</a>
-      <a href="https://conversa.workfulness.cl" data-ai-open aria-haspopup="dialog" aria-controls="wfAiDialog">Habla con tu IA</a>
-    </nav>
-    <a href="#contacto" class="cta-header">Agendar conversación</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
-  <a href="#ail">Modelo AIL™</a>
-  <a href="#programas">Programas</a>
-  <a href="#clientes">Clientes</a>
-  <a href="#equipo">Equipo</a>
-  <a href="#alianza">Alianza</a>
-  <a href="#contacto">Contacto</a>
-  <a href="https://conversa.workfulness.cl" data-ai-open aria-haspopup="dialog" aria-controls="wfAiDialog">Habla con tu IA</a>
-  <a href="#contacto" class="mobile-cta">Agendar conversación</a>
+<a class="skip" href="#modelo">Saltar al contenido</a>
+<header id="barra">
+<a class="brand" href="#inicio" aria-label="Workfulness, inicio"><img src="workfulness.webp" alt="Workfulness"></a>
+<nav id="navegacion" aria-label="Navegación principal">
+<a href="#modelo">Modelo AIL™</a><a href="#programas">Programas</a><a href="practicas.html">Prácticas</a><a href="#clientes">Clientes</a><a href="#equipo">Equipo</a><a href="#alianza">Alianza</a><a href="#contacto">Contacto</a><a class="mobileContact" href="#contacto">Agendar conversación</a>
 </nav>
-
-<!-- ============= HERO ============= -->
-<section class="hero" data-screen-label="01 Hero">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <div class="eyebrow">Workfulness · Consultoría boutique</div>
-      <h1 style="margin-top:32px">Arquitectura<br><em>Interna</em> del<br>Liderazgo.</h1>
-      <p class="sub">Mindfulness y coaching organizacional aplicados al liderazgo, los equipos y la cultura.</p>
-      <p class="body">En Workfulness acompañamos a organizaciones a desarrollar líderes más conscientes, presentes y efectivos. Integramos coaching organizacional, mindfulness aplicado y liderazgo contemplativo para fortalecer la forma en que las personas observan, deciden, conversan e impactan en sus equipos.</p>
-      <div class="hero-actions">
-        <a href="#programas" class="btn btn-primary">Conocer programas</a>
-        <a href="#contacto" class="btn btn-secondary">Agendar conversación</a>
-        <a href="https://conversa.workfulness.cl" class="btn btn-secondary" data-ai-open aria-haspopup="dialog" aria-controls="wfAiDialog">Habla con tu IA</a>
-      </div>
-    </div>
-    <div class="hero-meta reveal" style="transition-delay:.15s">
-      <div class="hero-mark"><img src="assets/logo-mark.png" alt="Workfulness — árbol de la vida"></div>
-      <div class="stat"><div class="num">20+</div><div class="lbl"><b>Años de experiencia ejecutiva</b>en empresas como Falabella, Cencosud y Entel.</div></div>
-      <div class="stat"><div class="num">3</div><div class="lbl"><b>Disciplinas integradas</b>Coaching organizacional, mindfulness aplicado y liderazgo contemplativo.</div></div>
-      <div class="stat"><div class="num" style="font-size:clamp(20px,2.2vw,28px);letter-spacing:-.01em">DEYGE</div><div class="lbl"><b>Alianza internacional</b>Con DEYGEconsultores y Cristina Cama García, referente en mindfulness organizacional.</div></div>
-    </div>
-  </div>
+<div class="topActions"><a class="ai" href="espacio.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.6c0 4.8-4.1 8.6-9.1 8.6A9.5 9.5 0 0 1 8 19.4l-5 1.4 1.5-4.7A8 8 0 0 1 3 11.6C3 6.8 7 3 12 3s9 3.8 9 8.6Z"/><path d="M8 11.8h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.3" stroke-linecap="round"/></svg>Habla con tu IA</a><a class="contactlink" href="#contacto">Agendar conversación</a></div>
+<button id="menu" aria-controls="navegacion" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section id="inicio" class="hero" aria-label="Workfulness">
+<div class="scene shown"><img src="inicio.webp" alt="" fetchpriority="high"></div>
+<div class="heroText">
+<div class="tag">Consultoría en liderazgo</div>
+<h1>El liderazgo<br>comienza<br><em>desde dentro.</em></h1>
+<p>Mindfulness y coaching aplicados<br>a las organizaciones.</p>
+<div class="heroActions"><a class="action" href="#modelo">Descubre el modelo AIL</a><a class="line" href="#programas">Conocer programas</a></div>
+</div>
+<div class="controls"><a href="#modelo" class="scroll"><i></i> Explorar</a></div>
 </section>
-
-<!-- ============= MODELO AIL ============= -->
-<section class="section-ail" id="ail" data-screen-label="02 Modelo AIL">
-  <div class="container">
-    <div class="ail-head">
-      <div class="reveal">
-        <div class="eyebrow">Metodología propia</div>
-        <h2 style="margin-top:24px">Modelo AIL™</h2>
-      </div>
-      <div class="right reveal" style="transition-delay:.1s">
-        <p class="lead">El conjunto de capacidades internas entrenables que permiten al líder regular su estado interno, influir conscientemente en la cultura y generar resultados sostenibles en sistemas organizacionales complejos.</p>
-        <p style="margin-top:20px;color:var(--graphite-500);font-size:15.5px;line-height:1.65">Trabaja sobre la arquitectura interna desde donde las personas observan, interpretan, deciden, conversan y actúan. Su aplicación permite fortalecer capacidades críticas para el liderazgo actual: autorregulación, calidad conversacional, toma de decisiones e impacto sistémico.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<figure id="wf-principio-ail">
-  <blockquote class="reveal">«Cuando amplío mi consciencia sobre mí mismo y sobre el impacto que genero en los demás, <em>amplío también mi libertad para elegir cómo actuar</em>».</blockquote>
-  <figcaption class="reveal"><strong>Christian Núñez Poveda</strong>Fundador de Workfulness · Creador del Modelo AIL™</figcaption>
+<section class="wrap split" id="modelo">
+<div class="modelCopy">
+<div class="tag">Modelo AIL™</div>
+<h2>Arquitectura Interna del Liderazgo</h2>
+<p class="lead">El modelo AIL conecta lo que piensas y sientes con tu manera de actuar y el efecto que generas en tu equipo.</p>
+<p>En una reunión, alguien cuestiona tu decisión. Piensas «no confía en mí» y sientes molestia. Ahí aparece un <strong>punto de elección.</strong></p>
+<p>Puedes reaccionar en automático y cortar la conversación. O puedes hacer una pausa, respirar y elegir una acción consciente, como preguntar «¿Qué estás viendo que yo no veo?».</p>
+<p>Tu respuesta de hoy influye en lo que tu equipo se atreverá a decir mañana.</p>
+<a class="line" href="practicas.html">Explorar las prácticas AIL</a>
+</div>
+<figure class="tree">
+<div class="treeArt">
+<img src="arbol.png" alt="Árbol de Workfulness" width="350" height="360">
+<svg viewBox="0 0 350 360" focusable="false" aria-hidden="true">
+<defs><mask id="hojas"><rect width="350" height="360" fill="white"/><image href="arbol.png" width="350" height="360" style="filter:brightness(0)"/></mask></defs>
+<g mask="url(#hojas)">
+<g class="ramas">
+<path d="M78 327 Q146 344 171 270" pathLength="100" style="--d:0s"/>
+<path d="M258 334 Q193 343 171 270" pathLength="100" style="--d:0.06s"/>
+<path d="M154 355 Q179 334 171 270" pathLength="100" style="--d:0.12s"/>
+<path d="M195 355 Q196 328 171 270" pathLength="100" style="--d:0.17s"/>
+<path d="M171 270 Q169 228 170 198" pathLength="100" style="--d:0.86s"/>
+<path d="M170 226 C158 174 161 152 109 113 Q77 93 71 67" pathLength="100" style="--d:1.38s"/>
+<path d="M170 226 C183 164 203 137 239 113 Q277 85 263 65" pathLength="100" style="--d:1.44s"/>
+<path d="M170 229 Q140 188 89 200 Q46 208 24 184" pathLength="100" style="--d:1.65s"/>
+<path d="M170 229 Q209 190 253 201 Q295 211 309 184" pathLength="100" style="--d:1.68s"/>
+<path d="M170 201 C185 160 195 130 200 95 Q216 43 205 30" pathLength="100" style="--d:1.8s"/>
+<path d="M150 143 Q120 68 141 45" pathLength="100" style="--d:2.07s"/>
+<path d="M132 119 Q65 94 42 121" pathLength="100" style="--d:2.21s"/>
+<path d="M223 126 Q286 93 306 133" pathLength="100" style="--d:2.31s"/>
+<path d="M125 198 Q68 168 86 132" pathLength="100" style="--d:2.43s"/>
+<path d="M220 199 Q280 165 261 133" pathLength="100" style="--d:2.47s"/>
+<path d="M201 89 Q202 74 187 62" pathLength="100" style="--d:2.64s"/>
+</g>
+<clipPath id="copa"><ellipse cx="175" cy="180" rx="170" ry="173"/></clipPath>
+<g class="brotes" clip-path="url(#copa)">
+<circle cx="35" cy="225" r="14" style="--d:2.74s"/>
+<circle cx="68" cy="228" r="15" style="--d:2.84s"/>
+<circle cx="99" cy="222" r="14" style="--d:3.02s"/>
+<circle cx="247" cy="225" r="16" style="--d:2.74s"/>
+<circle cx="282" cy="230" r="15" style="--d:2.83s"/>
+<circle cx="314" cy="234" r="15" style="--d:2.93s"/>
+<circle cx="56" cy="177" r="18" style="--d:3.07s"/>
+<circle cx="106" cy="153" r="22" style="--d:3.37s"/>
+<circle cx="131" cy="171" r="10" style="--d:3.37s"/>
+<circle cx="223" cy="168" r="17" style="--d:3.13s"/>
+<circle cx="240" cy="174" r="10" style="--d:3.22s"/>
+<circle cx="250" cy="147" r="14" style="--d:3.54s"/>
+<circle cx="288" cy="174" r="18" style="--d:3.09s"/>
+<circle cx="332" cy="178" r="18" style="--d:3.19s"/>
+<circle cx="17" cy="142" r="20" style="--d:3.58s"/>
+<circle cx="30" cy="103" r="16" style="--d:3.59s"/>
+<circle cx="56" cy="135" r="15" style="--d:3.50s"/>
+<circle cx="56" cy="95" r="15" style="--d:3.91s"/>
+<circle cx="54" cy="75" r="12" style="--d:3.79s"/>
+<circle cx="87" cy="57" r="21" style="--d:4.04s"/>
+<circle cx="115" cy="50" r="17" style="--d:4.22s"/>
+<circle cx="116" cy="88" r="12" style="--d:3.69s"/>
+<circle cx="155" cy="57" r="20" style="--d:4.04s"/>
+<circle cx="169" cy="109" r="22" style="--d:3.81s"/>
+<circle cx="180" cy="81" r="13" style="--d:3.74s"/>
+<circle cx="184" cy="29" r="22" style="--d:4.24s"/>
+<circle cx="228" cy="66" r="18" style="--d:4.11s"/>
+<circle cx="226" cy="97" r="14" style="--d:3.63s"/>
+<circle cx="227" cy="27" r="18" style="--d:4.25s"/>
+<circle cx="247" cy="79" r="15" style="--d:4.02s"/>
+<circle cx="263" cy="44" r="16" style="--d:4.00s"/>
+<circle cx="286" cy="72" r="13" style="--d:3.94s"/>
+<circle cx="296" cy="91" r="16" style="--d:3.93s"/>
+<circle cx="286" cy="149" r="15" style="--d:3.27s"/>
+<circle cx="318" cy="99" r="17" style="--d:3.75s"/>
+<circle cx="327" cy="121" r="16" style="--d:3.72s"/>
+</g>
+</g>
+</svg>
+</div>
+<button class="motionControl" aria-label="Pausar animación del árbol" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M6 4v12M14 4v12"/><path class="play" d="M5 3L16 10 5 17Z"/></svg></button>
 </figure>
-
-<!-- ============= CÓMO TRABAJAMOS ============= -->
-<section class="section-process" data-screen-label="03 Como trabajamos">
-  <div class="container">
-    <div class="process-head">
-      <div class="reveal">
-        <div class="eyebrow">Cómo trabajamos</div>
-        <h2 style="margin-top:24px">Diagnóstico, diseño, entrenamiento, transferencia.</h2>
-      </div>
-      <div class="reveal" style="transition-delay:.1s">
-        <p class="lead">Diseñamos experiencias aplicadas para líderes y equipos, combinando diagnóstico, entrenamiento, coaching y transferencia al trabajo real.</p>
-        <p style="margin-top:20px;color:rgba(247,245,240,.6);font-size:15.5px;line-height:1.65">Nuestro enfoque permite llevar el mindfulness y el coaching organizacional a situaciones concretas: reuniones, feedback, conversaciones difíciles, toma de decisiones, gestión de presión y coordinación de equipos.</p>
-      </div>
-    </div>
-    <div class="process-steps reveal-stagger">
-      <div class="step">
-        <span class="stp-num">01</span>
-        <h3>Diagnóstico organizacional</h3>
-        <p>Levantamos desafíos de liderazgo, equipo, comunicación, presión operativa y cultura.</p>
-      </div>
-      <div class="step">
-        <span class="stp-num">02</span>
-        <h3>Diseño de la experiencia</h3>
-        <p>Diseñamos una intervención a medida basada en el Modelo AIL™, coaching organizacional y mindfulness aplicado.</p>
-      </div>
-      <div class="step">
-        <span class="stp-num">03</span>
-        <h3>Entrenamiento aplicado</h3>
-        <p>Trabajamos con líderes y equipos sobre situaciones reales del trabajo.</p>
-      </div>
-      <div class="step">
-        <span class="stp-num">04</span>
-        <h3>Transferencia y medición</h3>
-        <p>Acompañamos la aplicación práctica y evaluamos avances en capacidades, hábitos e impacto percibido.</p>
-      </div>
-    </div>
-  </div>
 </section>
-
-<!-- ============= PLUM VILLAGE ============= -->
-<section data-screen-label="04 Plum Village">
-  <div class="container plum-grid">
-    <div class="plum-text reveal">
-      <div class="eyebrow">Liderazgo contemplativo aplicado</div>
-      <h2>Una mirada formada en silencio, aplicada al trabajo real.</h2>
-      <p class="body">Parte del desarrollo de Workfulness se ha nutrido de experiencias de profundización en mindfulness y práctica contemplativa en espacios internacionales como <em style="font-style:italic;color:var(--forest-600)">Plum Village, Francia</em>.</p>
-      <p class="body" style="margin-top:18px">Esta experiencia fortalece una mirada de liderazgo basada en presencia, escucha profunda, regulación interna y acción consciente. En Workfulness llevamos estos aprendizajes al mundo organizacional de forma práctica, simple y aplicada a los desafíos reales de líderes y equipos.</p>
-      <p class="plum-cap">— Profundización en liderazgo contemplativo. Plum Village, Francia.</p>
-    </div>
-    <div class="plum-photos reveal" style="transition-delay:.1s">
-      <div class="photo p1 has-photo">
-        <img src="assets/plum-village-monje.jpg" alt="Práctica de meditación en Plum Village">
-      </div>
-      <div class="photo p2 has-photo is-doc">
-        <img src="assets/christian-certificado-plum-village.jpg" alt="Certificado de los Cinco Entrenamientos de Mindfulness de Christian Núñez, Plum Village, Francia">
-      </div>
-      <div class="photo p3 has-photo">
-        <img src="assets/plum-village-sangha.jpg" alt="Sangha en práctica contemplativa">
-      </div>
-    </div>
-  </div>
+<section id="programas" class="dark wrap">
+<div class="tag">Programas y coaching</div>
+<h2>¿Qué necesitas desarrollar?</h2>
+<div class="services">
+<article><div class="service"><img src="panel0.webp" loading="lazy" alt=""><h3>Programas de<br>liderazgo AIL™</h3></div><p>Decidir bajo presión sin perder de vista el impacto en los demás.</p></article>
+<article><div class="service"><img src="panel1.webp" loading="lazy" alt=""><h3>Coaching ejecutivo<br>individual</h3></div><p>Delegar decisiones que todavía pasan por ti.</p></article>
+<article><div class="service"><img src="panel2.webp" loading="lazy" alt=""><h3>Coaching<br>de equipos</h3></div><p>Lograr que los acuerdos de la reunión se cumplan entre áreas.</p></article>
+</div>
+<details class="more"><summary>Otros programas y experiencias</summary>
+<div class="minor"><span>Mentoring en mindfulness organizacional</span><span>Liderazgo en ascenso</span><span>Conversaciones conscientes</span><span>Regulación emocional bajo presión</span></div></details>
+<a class="action" href="#contacto">Conversemos</a>
 </section>
-
-<!-- ============= PROGRAMAS ============= -->
-<section id="programas" data-screen-label="05 Programas">
-  <div class="container">
-    <div class="reveal" style="margin-bottom:64px;max-width:760px">
-      <div class="eyebrow">Programas y acompañamientos</div>
-      <h2 style="margin-top:24px">Diseñados a medida, transferibles al trabajo real.</h2>
-    </div>
-    <div class="programs-list">
-      <a href="#contacto" class="program">
-        <span class="pn">P / 01</span>
-        <h3>Programas de Liderazgo AIL™</h3>
-        <p class="desc">Para líderes que necesitan sostener claridad, presencia y efectividad en contextos exigentes.</p>
-        <div class="meta">
-          Equipos directivos · Mandos medios
-        </div>
-        <span class="arrow-small">→</span>
-      </a>
-      <a href="#contacto" class="program">
-        <span class="pn">P / 02</span>
-        <h3>Programa de Mentoring en Mindfulness Organizacional</h3>
-        <p class="desc">Para organizaciones que quieren instalar mindfulness como cultura desde adentro, a través de sus propias personas. Diseñado junto a Cristina Cama García y avalado por su dirección del Máster de Mindfulness en Organizaciones Conscientes de la Universidad de Barcelona.</p>
-        <div class="meta">
-          Líderes · HR · Agentes de cambio interno
-        </div>
-        <span class="arrow-small">→</span>
-      </a>
-      <a href="#contacto" class="program">
-        <span class="pn">P / 03</span>
-        <h3>Coaching Ejecutivo Individual</h3>
-        <p class="desc">Procesos 1:1 para fortalecer claridad, presencia y capacidad de acción.</p>
-        <div class="meta">
-          Gerentes · Talentos críticos
-        </div>
-        <span class="arrow-small">→</span>
-      </a>
-      <a href="#contacto" class="program">
-        <span class="pn">P / 04</span>
-        <h3>Coaching de Equipos</h3>
-        <p class="desc">Acompañamos equipos directivos a observar cómo conversan, deciden y regulan la presión.</p>
-        <div class="meta">
-          Comités · Áreas críticas
-        </div>
-        <span class="arrow-small">→</span>
-      </a>
-      <a href="#contacto" class="program">
-        <span class="pn">P / 05</span>
-        <h3>Conversaciones Conscientes</h3>
-        <p class="desc">Eleva la calidad de las conversaciones: escucha, feedback y conversaciones difíciles.</p>
-        <div class="meta">
-          Líderes · Equipos en cambio
-        </div>
-        <span class="arrow-small">→</span>
-      </a>
-      <a href="#contacto" class="program">
-        <span class="pn">P / 06</span>
-        <h3>Liderazgo en Ascenso</h3>
-        <p class="desc">Acompañamos a líderes recién ascendidos o por ascender a construir la claridad, presencia y herramientas prácticas para sostener el cargo con solidez, especialmente en los momentos donde el liderazgo se vuelve más exigente.</p>
-        <div class="meta">
-          Mandos medios · Gerencias
-        </div>
-        <span class="arrow-small">→</span>
-      </a>
-    </div>
-  </div>
+<section class="wrap" id="clientes">
+<div class="tag">Clientes</div>
+<h2>Liderazgo en la práctica.</h2>
+<div class="clients"><strong>Sodimac</strong><strong>Menzies Aviation</strong><strong>AGUNSA</strong><strong>Iberia</strong><strong>Kaufmann</strong></div>
+<div class="cases">
+<article><small>Sodimac · Logística</small><h3>Liderar bajo presión</h3></article>
+<article><small>Menzies Aviation y Agunsa</small><h3>Coordinar al equipo directivo</h3></article>
+</div>
 </section>
-
-<!-- ============= CLIENTES & CASOS ============= -->
-<section class="section-clients" id="clientes" data-screen-label="06 Clientes">
-  <div class="client-gallery" role="region" aria-roledescription="carrusel" aria-label="Clientes de Workfulness">
-    <div class="eyebrow">Clientes y casos</div>
-    <h2>Liderazgo <em>en la práctica.</em></h2>
-    <p>Organizaciones que han trabajado con Workfulness.</p>
-    <div class="client-logos">
-      <div class="client-logo" style="--brand-width:58.5%"><img src="assets/logo-sodimac.svg" alt="Sodimac"></div>
-      <div class="client-logo" style="--brand-width:30.4%"><img src="assets/logo-menzies.svg" alt="Menzies Aviation"></div>
-      <div class="client-logo" style="--brand-width:53.2%"><img src="assets/logo-agunsa.png" alt="Agunsa"></div>
-      <div class="client-logo" style="--brand-width:52%"><img src="assets/logo-iberia.svg" alt="Iberia"></div>
-      <div class="client-logo" style="--brand-width:60.3%"><img src="assets/logo-kaufmann.svg" alt="Kaufmann"></div>
-    </div>
-    <div class="client-nav">
-      <button type="button" class="circle client-prev" aria-label="Cliente anterior">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
-      </button>
-      <div class="client-caption">
-        <span class="client-name"></span>
-        <div class="client-index"></div>
-      </div>
-      <button type="button" class="circle client-next" aria-label="Cliente siguiente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg>
-      </button>
-      <button type="button" class="circle client-play" aria-label="Pausar galería">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M7 4l13 8-13 8z"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="container">
-    <div class="cases reveal-stagger">
-      <div class="case-card">
-        <span class="tag">Caso aplicado</span>
-        <h3>Liderazgo Consciente en Logística</h3>
-        <div class="who">Sodimac · Unidad logística</div>
-        <p>Programa desarrollado con líderes de la unidad logística de Sodimac, orientado a fortalecer presencia, autorregulación, foco, comunicación consciente y conciencia sistémica en contextos operativos exigentes. La experiencia integró entrenamiento práctico, reflexión aplicada y herramientas transferibles al trabajo diario.</p>
-        <div class="cta-row" hidden><a class="btn btn-ghost">Ver caso completo <span class="arrow">→</span></a></div>
-      </div>
-      <div class="case-card">
-        <span class="tag">Programa</span>
-        <h3>Acompañamiento al equipo directivo</h3>
-        <div class="who">Menzies Aviation · Agunsa</div>
-        <p>Acompañamiento realizado con líderes de Menzies Aviation y Agunsa, orientado a fortalecer liderazgo, coordinación, conversaciones de equipo y capacidad de respuesta en contextos organizacionales exigentes.</p>
-        <div class="cta-row" hidden><a class="btn btn-ghost">Ver caso completo <span class="arrow">→</span></a></div>
-      </div>
-    </div>
-  </div>
+<section id="opiniones" aria-labelledby="opiniones-titulo" aria-roledescription="carrusel">
+<div class="voicesBar">
+<h2 id="opiniones-titulo" class="tag">Testimonios</h2>
+<div id="voiceControls" hidden>
+<div id="voiceSelect" role="group" aria-label="Ver testimonio"></div>
+<button type="button" id="voicePause" aria-label="Pausar testimonios"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M6.5 4v12M13.5 4v12"/><path class="play" d="M5 3L16 10 5 17Z"/></svg></button>
+</div></div>
+<div class="voicesWindow">
+<div id="voices">
+<figure>
+<blockquote>“Destaco su habilidad para facilitar espacios desafiantes con una combinación precisa de claridad de negocio y gestión humana.”</blockquote>
+<figcaption><strong>Cristián Arenas B.</strong>Director de Proyectos de Innovación · IP-CFT Santo Tomás</figcaption>
+</figure>
+<figure>
+<blockquote>“Su enfoque claro y práctico me entregó herramientas valiosas que sigo aplicando en mi día a día profesional.”</blockquote>
+<figcaption><strong>Paola Mardoff P.</strong>Gerente · Holiday Inn Express</figcaption>
+</figure>
+<figure>
+<blockquote>“Christian integra de forma única el liderazgo emocional con una mirada estratégica de transformación organizacional.”</blockquote>
+<figcaption><strong>Marcelo Smith C.</strong>Gerente de Pyme y Canales Digitales · Claro</figcaption>
+</figure>
+<figure>
+<blockquote>“Posee una notable capacidad para trabajar en equipo, creando espacios de confianza y colaboración.”</blockquote>
+<figcaption><strong>Luz Eugenia Mundaca</strong>Directora Diploma Liderazgo y Certificación Coaching · Escuela de Negocios UAI</figcaption>
+</figure>
+</div></div>
 </section>
-
-<!-- ============= EQUIPO ============= -->
-<section class="section-team" id="equipo" data-screen-label="07 Equipo">
-  <div class="container">
-    <div class="team-head reveal">
-      <div class="eyebrow">Equipo Workfulness</div>
-      <h2 style="margin-top:24px;font-size:clamp(42px,4.8vw,60px)">Quienes acompañan los procesos.</h2>
-    </div>
-    <div class="team-grid reveal-stagger">
-      <div class="member">
-        <div class="photo-col has-photo">
-          <img src="assets/christian-nunez.jpg" alt="Christian Núñez Poveda" style="object-position:55% 25%">
-        </div>
-        <div class="info">
-          <div class="role-tag">Fundador · Modelo AIL™</div>
-          <h3>Christian Núñez Poveda</h3>
-          <div class="credentials">Ingeniero Comercial UC · Coach Organizacional · Máster en Mindfulness Organizacional U. Barcelona</div>
-          <p class="bio">Cuenta con más de 20 años de experiencia ejecutiva liderando áreas de servicio al cliente, ventas y operaciones en compañías como Falabella, Cencosud y Entel. Es parte del equipo docente de la Certificación en Coaching Organizacional UAI. Su trabajo integra experiencia corporativa, coaching organizacional, mindfulness aplicado y práctica contemplativa internacional —incluyendo procesos en Plum Village, Francia—. Desde ahí desarrolla el Modelo AIL™.</p>
-          <a class="li-link" href="https://www.linkedin.com/in/christian-nuñez-poveda-1159837" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg> Ver perfil en LinkedIn</a>
-        </div>
-      </div>
-      <div class="member">
-        <div class="photo-col has-photo">
-          <img src="assets/paula-riffo.png" alt="Paula Riffo" style="object-position:center 25%">
-        </div>
-        <div class="info">
-          <div class="role-tag">Consultora asociada</div>
-          <h3>Paula Riffo</h3>
-          <div class="credentials">Psicóloga · Coach Ejecutiva · 13+ años en gestión de personas</div>
-          <p class="bio">Especialista en liderazgo consciente, desarrollo de equipos, bienestar organizacional y neurociencia aplicada. Forma parte del staff académico de la Certificación en Coaching Organizacional UAI y acompaña a líderes y equipos en procesos de transformación, colaboración efectiva y desarrollo sistémico.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="wrap" id="equipo">
+<div class="tag">Equipo Workfulness</div>
+<h2>Quiénes te acompañan.</h2>
+<div class="profiles">
+<article><img src="christian.jpg" alt="Christian Núñez Poveda" loading="lazy"><div><small>Fundador y creador del modelo AIL™</small><h3>Christian Núñez Poveda</h3><p>Ingeniero comercial UC y coach organizacional. Lideró equipos de operaciones, ventas y servicio al cliente en Falabella, Cencosud y Entel durante más de 20 años.</p><p>Máster en Mindfulness en Organizaciones Conscientes por la Universidad de Barcelona y docente de la Certificación en Coaching Organizacional de la Universidad Adolfo Ibáñez.</p></div></article>
+<article id="paula"><img src="paula.jpg?v=10" alt="Paula Riffo" loading="eager"><div><small>Consultora asociada</small><h3>Paula Riffo</h3><p>Psicóloga y coach ejecutiva con más de 13 años de experiencia en gestión de personas en el retail.</p><p>Acompaña a líderes y equipos en procesos de cambio, con foco en colaboración y liderazgo consciente. Integra el equipo docente de la Certificación en Coaching Organizacional de la Universidad Adolfo Ibáñez.</p></div></article>
+</div>
 </section>
-
-<!-- ============= ALIANZA ============= -->
-<section id="alianza" data-screen-label="08 Alianza">
-  <div class="container alianza-grid">
-    <div class="alianza-photo has-photo reveal">
-      <img src="assets/cristina-cama-garcia.jpg" alt="Cristina Cama García · DEYGEconsultores">
-    </div>
-    <div class="alianza-text reveal" style="transition-delay:.1s">
-      <div class="eyebrow">Alianza internacional</div>
-      <h2>Workfulness + DEYGEconsultores.</h2>
-      <p class="lead" style="margin-top:24px;font-size:21px">Una alianza para instalar mindfulness como cultura organizacional.</p>
-      <p>La relación entre Christian y Cristina Cama García, psicóloga empresarial, consultora, coach y fundadora de DEYGEconsultores, nació durante el Máster de Mindfulness en Organizaciones Conscientes de la Universidad de Barcelona, programa que Cristina dirige. Desde ahí surgió una alianza estratégica entre Workfulness y DEYGEconsultores para llevar liderazgo consciente y mindfulness organizacional a empresas en Latinoamérica, integrando bienestar personal, desarrollo humano y eficacia profesional.</p>
-      <div class="who-block">
-        <div class="who-name">¿Qué significa esto para tu organización?</div>
-      </div>
-      <p>Accedes a programas de liderazgo con la participación directa de Cristina como relatora, respaldados por más de 30 años de experiencia acompañando procesos de transformación organizacional. Su mirada combina psicología empresarial, formación de mentores internos y una metodología aplicada para instalar mindfulness como parte real de la cultura de trabajo.</p>
-    </div>
-  </div>
+<section id="alianza" class="wrap split">
+<figure><img src="cristina.jpg" loading="lazy" alt="Cristina Cama García"></figure>
+<div>
+<div class="tag">Alianza internacional</div>
+<h2>Workfulness y DEYGEconsultores</h2>
+<h3>Cristina Cama García</h3>
+<p>Psicóloga empresarial, coach y fundadora de DEYGEconsultores. Dirige el Máster en Mindfulness en Organizaciones Conscientes de la Universidad de Barcelona.</p>
+<p>Junto a Cristina desarrollamos el programa de mentoring en mindfulness organizacional para empresas de Latinoamérica.</p>
+<a class="line" href="mailto:cnunez@workfulness.cl?subject=Mentoring%20en%20mindfulness%20organizacional">Consultar por el programa de mentoring</a>
+</div>
 </section>
-
-<!-- ============= TESTIMONIOS ============= -->
-<section data-screen-label="09 Testimonios">
-  <div class="container">
-    <div class="testimonials-head">
-      <div class="reveal">
-        <div class="eyebrow">Testimonios</div>
-        <h2 style="margin-top:24px">Lo que dicen quienes han trabajado con nosotros.</h2>
-      </div>
-      <div class="reveal" style="transition-delay:.1s">
-        <p class="lead">Líderes y referentes académicos que han acompañado o sido acompañados en procesos de Workfulness.</p>
-      </div>
-    </div>
-    <div class="testimonials-grid reveal-stagger">
-      <div class="testimonial">
-        <span class="quote-mark">“</span>
-        <p>Christian integra de forma única el liderazgo emocional con una mirada estratégica de transformación organizacional. Su experiencia en cargos ejecutivos le da un enfoque muy aterrizado, convirtiéndolo en un verdadero catalizador de cambio positivo en las organizaciones.</p>
-        <div class="attr">
-          <div class="name">Marcelo Smith C.</div>
-          <div class="role">Gerente de Pyme y Canales Digitales — Claro</div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <span class="quote-mark">“</span>
-        <p>Trabajar con Christian me permitió desarrollar habilidades claves para la toma de decisiones y la resolución efectiva de problemas. Su enfoque claro y práctico me entregó herramientas valiosas que sigo aplicando en mi día a día profesional.</p>
-        <div class="attr">
-          <div class="name">Paola Mardoff P.</div>
-          <div class="role">Gerente — Holiday Inn Express</div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <span class="quote-mark">“</span>
-        <p>He trabajado con Christian en contextos organizacionales complejos y diversos, desde retail hasta telecomunicaciones. Destaco su habilidad para facilitar espacios desafiantes con una combinación precisa de claridad de negocio y gestión humana. Su integración del mindfulness no es solo técnica: es profunda, coherente y adaptada a las necesidades reales de los equipos.</p>
-        <div class="attr">
-          <div class="name">Cristián Arenas B.</div>
-          <div class="role">Director de Proyectos de Innovación — IP-CFT Santo Tomás</div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <span class="quote-mark">“</span>
-        <p>Christian se distingue por su profunda vocación de servicio, que se refleja en cada interacción con sus estudiantes y colegas. Posee una notable capacidad para trabajar en equipo, creando espacios de confianza y colaboración. Su estilo cercano, empático y orientado a resultados lo convierte en un facilitador clave para la cohesión y la efectividad en entornos complejos.</p>
-        <div class="attr">
-          <div class="name">Luz Eugenia Mundaca</div>
-          <div class="role">Directora Diploma Liderazgo y Certificación Coaching — Escuela de Negocios UAI</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="plum wrap dark">
+<img src="monje.jpg" alt="Práctica contemplativa al aire libre en Plum Village" loading="lazy">
+<div>
+<div class="tag">Plum Village · Francia</div>
+<h2>Escuchar antes<br>de responder.</h2>
+<p>En Plum Village, Christian profundizó en la práctica contemplativa. En las organizaciones, ese aprendizaje cobra sentido cuando un líder escucha una objeción hasta el final antes de defender su decisión.</p>
+<button class="line" id="galeria">Ver fotografías y certificado</button>
+</div>
 </section>
-
-<!-- ============= CONTACTO ============= -->
-<section class="section-contact" id="contacto" data-screen-label="10 Contacto">
-  <div class="container contact-grid">
-    <div class="reveal">
-      <div class="eyebrow" style="color:var(--forest-300)"><span style="background:var(--forest-300)"></span>Conversemos</div>
-      <h2 style="margin-top:32px">Diseñemos un<br>acompañamiento <em>a medida</em>.</h2>
-      <p class="lead">Si tu organización quiere desarrollar líderes más presentes, equipos mejor coordinados y conversaciones de mayor calidad, conversemos.</p>
-      <div class="contact-cta">
-        <a class="btn btn-primary" data-em="lc.ssenlufkrow@zenunc" href="#contacto">Agendar conversación</a>
-        <a class="btn btn-secondary" href="#programas">Conocer programas</a>
-      </div>
-    </div>
-    <div class="reveal" style="transition-delay:.1s">
-      <div class="contact-info">
-        <div class="row">
-          <span class="lbl">Email</span>
-          <a class="val" data-em="lc.ssenlufkrow@zenunc" href="#" style="color:inherit">cnunez<span aria-hidden="true" style="display:none">.nospam</span>@workfulness.cl</a>
-        </div>
-        <div class="row">
-          <span class="lbl">Teléfono</span>
-          <span class="val">+56 9 9346 0760</span>
-        </div>
-        <div class="row">
-          <span class="lbl">Ubicación</span>
-          <span class="val">Santiago, Chile</span>
-        </div>
-        <div class="row">
-          <span class="lbl">Respuesta</span>
-          <span class="val">24 hrs hábiles</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="wrap" id="contacto">
+<div class="tag">Conversemos</div>
+<h2>¿Qué desafío enfrenta<br>tu equipo?</h2>
+<p>Cuéntanos qué está pasando en tu organización y qué te gustaría que cambiara.</p>
+<div class="contactActions"><a class="action" href="mailto:cnunez@workfulness.cl?subject=Conversaci%C3%B3n%20con%20Workfulness">Escríbenos por correo</a><a class="line" href="https://wa.me/56993460760?text=Hola%2C%20me%20interesa%20conversar%20con%20el%20equipo%20de%20Workfulness." target="_blank" rel="noopener">Conversar por WhatsApp</a></div>
 </section>
-
-<!-- ============= FOOTER ============= -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="logo-mini"><img src="assets/workfulness-logo-full.png" alt="Workfulness"></div>
-        <p class="ft-tag">Consultoría boutique en liderazgo, coaching organizacional y mindfulness aplicado a empresas. Arquitectura Interna del Liderazgo.</p>
-        <div class="footer-social" id="footerSocial">
-          <a href="https://www.linkedin.com/in/christian-nuñez-poveda-1159837" target="_blank" rel="noopener" aria-label="LinkedIn de Christian Núñez Poveda" data-social="linkedin"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
-        </div>
-      </div>
-      <div>
-        <h4>Navegar</h4>
-        <ul>
-          <li><a href="#ail">Modelo AIL™</a></li>
-          <li><a href="#programas">Programas</a></li>
-          <li><a href="#clientes">Clientes</a></li>
-          <li><a href="#equipo">Equipo</a></li>
-          <li><a href="#alianza">Alianza</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Programas</h4>
-        <ul>
-          <li><a href="#programas">Liderazgo AIL™</a></li>
-          <li><a href="#programas">Coaching Ejecutivo</a></li>
-          <li><a href="#programas">Coaching de Equipos</a></li>
-          <li><a href="#programas">Conversaciones Conscientes</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contacto</h4>
-        <ul>
-          <li><a data-em="lc.ssenlufkrow@zenunc" href="#contacto">cnunez<span aria-hidden="true" style="display:none">.nospam</span>@workfulness.cl</a></li>
-          <li><a href="tel:+56993460760">+56 9 9346 0760</a></li>
-          <li><a>Santiago · Chile</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Workfulness · Todos los derechos reservados.</span>
-      <span><a href="politica-privacidad.html" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(247,245,240,.25);text-underline-offset:3px">Política de privacidad</a> · Modelo AIL™ es una metodología registrada de Workfulness.</span>
-    </div>
-  </div>
+</main>
+<footer class="dark">
+<div class="footTop"><a class="brand" href="#inicio" aria-label="Volver al inicio"><img src="workfulness.webp" alt="Workfulness"></a>
+<div><a href="mailto:cnunez@workfulness.cl">cnunez@workfulness.cl</a><a href="tel:+56993460760">+56 9 9346 0760</a></div>
+<div><a href="practicas.html">Prácticas AIL</a><a href="espacio.html">Habla con tu IA de Workfulness</a><a href="https://workfulness.cl/politica-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></div></div>
+<div class="footBottom"><span>© Workfulness 2026</span><span>Santiago, Chile</span></div>
 </footer>
-
-<!-- ============= WHATSAPP FLOATING ============= -->
-<a class="wa-float" id="waFloat" href="https://wa.me/56993460760?text=Hola%20Workfulness%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20acompa%C3%B1amiento" target="_blank" rel="noopener" aria-label="Conversar por WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.4zM12 22a10 10 0 0 1-5.2-1.4L2 22l1.4-4.7A10 10 0 0 1 12 2a10 10 0 0 1 0 20zm0-18.3a8.3 8.3 0 0 0-7 12.7l-.8 2.8 2.9-.8a8.3 8.3 0 1 0 4.9-14.7z"/></svg>
-</a>
-
-<!-- The conversation is prepared on intent and stays mounted between visits. -->
-<dialog class="wf-ai-dialog" id="wfAiDialog" aria-labelledby="wfAiTitle">
-  <header class="wf-ai-toolbar">
-    <div class="wf-ai-identity">
-      <img src="assets/workfulness-logo-full.png" alt="" width="128" height="28">
-      <h2 id="wfAiTitle">Habla con tu IA</h2>
-    </div>
-    <div class="wf-ai-actions">
-      <button class="wf-ai-finish" id="wfAiFinish" type="button" hidden>Finalizar conversación</button>
-      <button class="wf-ai-close" id="wfAiClose" type="button" aria-label="Volver a Workfulness" title="Volver a Workfulness" autofocus>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-  </header>
-  <div class="wf-ai-content" id="wfAiContent" aria-busy="true">
-    <div hidden class="wf-ai-status" id="wfAiStatus" role="status" aria-live="polite">
-      <span class="wf-ai-loader" aria-hidden="true"></span>
-      <h3 id="wfAiStatusTitle">Preparando tu espacio de conversación</h3>
-      <p id="wfAiStatusText">En un momento podrás comenzar.</p>
-      <div class="wf-ai-recovery" id="wfAiRecovery" hidden>
-        <button class="wf-ai-retry" id="wfAiRetry" type="button">Reintentar</button>
-        <a href="https://conversa.workfulness.cl" target="_blank" rel="noopener">Abrir en otra pestaña</a>
-      </div>
-    </div>
-  </div>
-</dialog>
-<script src="assets/ai-panel.js" defer></script>
-
-<script>
-// Header shadow on scroll
-const header = document.getElementById('header');
-const waFloat = document.getElementById('waFloat');
-const onScroll = () => {
-  if (window.scrollY > 12) header.classList.add('scrolled');
-  else header.classList.remove('scrolled');
-  if (window.scrollY > 320) waFloat.classList.add('shown');
-  else waFloat.classList.remove('shown');
-};
-window.addEventListener('scroll', onScroll, {passive:true});
-onScroll();
-
-// Mobile menu toggle
-const menuToggle = document.getElementById('menuToggle');
-const mobileNav = document.getElementById('mobileNav');
-const toggleMenu = (force) => {
-  const open = typeof force === 'boolean' ? force : !menuToggle.classList.contains('open');
-  menuToggle.classList.toggle('open', open);
-  mobileNav.classList.toggle('open', open);
-  document.body.classList.toggle('menu-open', open);
-  menuToggle.setAttribute('aria-expanded', open);
-  mobileNav.setAttribute('aria-hidden', !open);
-};
-menuToggle.addEventListener('click', () => toggleMenu());
-// Keep the invoking menu steady behind the conversation and restore focus on return.
-mobileNav.querySelectorAll('a:not([data-ai-open])').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
-
-// Email obfuscation — build mailto: at runtime
-document.querySelectorAll('[data-em]').forEach(el => {
-  const email = el.dataset.em.split('').reverse().join('');
-  el.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.location.href = 'mailto:' + email;
-  });
-});
-
-// Reveal on intersection
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  }
-}, {threshold: 0.12, rootMargin: '0px 0px -60px 0px'});
-
-document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
-
-// Animated counter for numeric stats in hero
-const easeOutQuint = t => 1 - Math.pow(1 - t, 5);
-const animateCount = (el, target, suffix = '') => {
-  const duration = 1600;
-  const start = performance.now();
-  const tick = (now) => {
-    const p = Math.min((now - start) / duration, 1);
-    const v = Math.round(target * easeOutQuint(p));
-    el.textContent = v + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-};
-const heroNums = document.querySelectorAll('.hero-meta .num');
-const heroIO = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    const raw = el.textContent.trim();
-    const m = raw.match(/^(\d+)(\D*)$/);
-    if (m) animateCount(el, parseInt(m[1], 10), m[2]);
-    heroIO.unobserve(el);
-  });
-}, {threshold: 0.6});
-heroNums.forEach(el => heroIO.observe(el));
-</script>
-<script>
-// Galería de clientes
-(() => {
-  const gallery = document.querySelector('.client-gallery');
-  const track = gallery.querySelector('.client-logos');
-  const label = gallery.querySelector('.client-name');
-  const play = gallery.querySelector('.client-play');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cards = Array.from(track.children);
-  const count = cards.length;
-  const names = cards.map(card => card.querySelector('img').alt);
-  const dots = names.map((name, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-label', 'Ver ' + name);
-    button.addEventListener('click', () => move(i));
-    gallery.querySelector('.client-index').append(button);
-    return button;
-  });
-
-  // Una segunda vuelta mantiene los laterales visibles al cruzar el último logo.
-  cards.forEach(card => track.append(card.cloneNode(true)));
-  track.setAttribute('aria-hidden', 'true');
-  const panels = Array.from(track.children);
-  const wrap = (value, total) => ((value % total) + total) % total;
-  const ease = t => t*t*t*(10 + t*(-15 + 6*t));
-  const period = 2800;
-  let width, active = -1, position = 0, elapsed = 0, transition = null;
-  let paused = motion.matches, visible = false, frame = 0, last = 0, pointer = null;
-
-  function render() {
-    const current = wrap(Math.round(position), count);
-    if (active !== current) {
-      active = current;
-      label.textContent = names[active];
-      dots.forEach((dot, i) => {
-        dot.setAttribute('aria-pressed', String(i === active));
-        dot.style.setProperty('--progress', 0);
-      });
-    }
-    const progress = paused || transition?.manual ? 1 : Math.min(1, (elapsed + 300) / period);
-    dots[active].style.setProperty('--progress', progress);
-    panels.forEach((panel, i) => {
-      const d = wrap(i - position + count, panels.length) - count;
-      const a = Math.abs(d);
-      panel.style.display = a < 3.15 ? 'flex' : 'none';
-      if (a >= 3.15) return;
-      const x = width * d * (1.009 - .076 * Math.min(a, 2.8));
-      const y = width * (.052 * Math.min(a, 2.9)**1.52 - .016);
-      const scale = 1 - .14 * Math.min(1, a) - .083 * Math.max(0, a - 1);
-      const rotation = -Math.sign(d) * Math.min(1, a) * 23;
-      panel.style.zIndex = Math.round(100 - 20*a);
-      panel.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) perspective(1000px) rotateY(${rotation}deg) rotateZ(${d*2.1}deg) scale(${scale})`;
-      panel.style.opacity = (1 - .22*Math.min(a, 3)) * (1 - ease(Math.max(0, (a-2.4)/.75)));
-      panel.firstElementChild.style.filter = 'grayscale(' + ease(Math.min(1, a)) + ')';
-    });
-  }
-
-  function measure() {
-    const w = track.clientWidth;
-    width = Math.min(375, Math.max(w * .257, Math.min(w * .70, 280)));
-    track.style.setProperty('--card-width', width + 'px');
-    render();
-  }
-
-  function requestTick() {
-    if (!frame && visible && !document.hidden && (!paused || transition?.manual)) {
-      frame = requestAnimationFrame(tick);
-    }
-  }
-
-  function tick(now) {
-    frame = 0;
-    if (!visible || document.hidden || (paused && !transition?.manual)) return;
-    const dt = last ? Math.min(now - last, 80) : 0;
-    last = now;
-    if (!paused) elapsed += dt;
-    if (!transition && elapsed >= period * .635) {
-      transition = { from: position, to: position + 1, duration: period * .365, time: 0 };
-    }
-    if (transition) {
-      const t = transition;
-      t.time += dt;
-      position = t.from + (t.to - t.from) * ease(Math.min(1, t.time / t.duration));
-      if (t.time >= t.duration) {
-        position = wrap(t.to, count);
-        transition = null;
-        elapsed = 0;
-      }
-      render();
-    } else {
-      dots[active].style.setProperty('--progress', (elapsed + 300) / period);
-    }
-    requestTick();
-  }
-
-  function move(index) {
-    const delta = wrap(index - position + count/2, count) - count/2;
-    const target = Math.round(position + delta);
-    elapsed = 0;
-    if (motion.matches || Math.abs(delta) < .001) {
-      position = wrap(target, count);
-      transition = null;
-      render();
-    } else {
-      transition = { from: position, to: target, duration: 730, time: 0, manual: true };
-    }
-    requestTick();
-  }
-
-  function step(direction) {
-    move((transition?.manual ? transition.to : Math.round(position)) + direction);
-  }
-
-  function setPaused(value) {
-    paused = value;
-    if (paused && !transition?.manual) {
-      transition = null;
-      position = Math.round(position);
-      elapsed = 0;
-    }
-    play.setAttribute('aria-label', paused ? 'Reproducir galería' : 'Pausar galería');
-    label.setAttribute('aria-live', paused ? 'polite' : 'off');
-    last = 0;
-    render();
-    requestTick();
-  }
-
-  gallery.querySelector('.client-prev').onclick = () => step(-1);
-  gallery.querySelector('.client-next').onclick = () => step(1);
-  play.onclick = () => setPaused(!paused);
-  gallery.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      step(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-  track.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    pointer = { id: e.pointerId, x: e.clientX, panel: e.target.closest('.client-logo') };
-    track.setPointerCapture(e.pointerId);
-  });
-  track.addEventListener('pointercancel', () => { pointer = null; });
-  track.addEventListener('pointerup', e => {
-    if (e.pointerId !== pointer?.id) return;
-    const dx = pointer.x - e.clientX;
-    if (Math.abs(dx) > 28) step(Math.sign(dx));
-    else if (pointer.panel) move(panels.indexOf(pointer.panel) % count);
-    pointer = null;
-  });
-  motion.addEventListener('change', () => setPaused(motion.matches));
-  document.addEventListener('visibilitychange', () => { last = 0; requestTick(); });
-  gallery.classList.add('is-ready');
-  measure();
-  setPaused(paused);
-  new ResizeObserver(measure).observe(track);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    last = 0;
-    requestTick();
-  }).observe(track);
-})();
-</script>
-</body>
-</html>
+<dialog id="fotos" aria-label="Plum Village, Francia"><button class="close" aria-label="Cerrar"></button><img id="foto" alt=""><div class="pager"><button aria-label="Fotografía anterior" id="fotoAnt"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="pie" aria-live="polite"></span><button aria-label="Fotografía siguiente" id="fotoSig"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></dialog>
+</body></html>
